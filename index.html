@@ -516,7 +516,7 @@ try { document.documentElement.dataset.sky=localStorage.getItem('luoyue.radio.pa
 <div class="labelrow"><label for="raw">裤裆里的料 <small class="auto-hint">自动识别</small></label><div class="input-tools"><button id="clear" class="plain quiet" title="清空输入和结果" hidden>拔出擦净</button><button id="prefs" aria-expanded="false" aria-controls="prefsBox" class="plain"><i data-icon="settings"></i>床技设置</button></div></div>
 <textarea id="raw" rows="3" placeholder="第一格塞进磁力或罗曰，下一格等着出货……" spellcheck="false"></textarea>
 <div class="input-options"><div class="clipboard-row"><button type="button" id="readClipboard" class="plain"><i data-icon="clipboard"></i>读取剪贴板</button><span id="clipboardHint" class="micro" role="status"></span></div>
-<div id="prefsBox" class="prefs" hidden><label><input type="checkbox" id="clean" checked> 磁力脱水（去掉 &amp; 及后续内容）</label><label><input type="checkbox" id="autoCopy" checked> 粘贴出货后自动复制</label><label><input type="checkbox" id="autoRead" checked> 已授权时，打开或切回页面时自动读取新的罗曰或磁力</label></div></div>
+<div id="prefsBox" class="prefs" hidden><label><input type="checkbox" id="clean" checked> 磁力脱水（去掉 &amp; 及后续内容）</label><label><input type="checkbox" id="autoCopy" checked> 粘贴出货后自动复制</label><label><input type="checkbox" id="autoRead" checked> 已授权时，打开或切回页面时自动读取新的罗曰或磁力</label><label id="reducedSplashPref" hidden><input type="checkbox" id="allowSplash"> 系统减弱动态时仍播放还原特效</label></div></div>
 </div><div class="result" id="resultBox"><div class="labelrow"><label for="out" id="outLabel">射后验货</label><span id="convertStatus" class="micro" role="status"></span></div><textarea id="out" aria-labelledby="outLabel" rows="3" readonly placeholder="干完看这里，罗曰和原文从这儿出货。"></textarea><div id="resultActions" hidden><button class="button copy" id="copyResult"><i data-icon="copy"></i><span>复制结果</span></button></div></div>
 </div><div id="linkPanel" class="link-panel" hidden><label for="linkSelect" id="pickLabel" hidden>选择链接 <span class="micro" id="linkCount"></span></label><select id="linkSelect" hidden></select>
 <div class="row"><a id="openMagnet" class="button primary"><i data-icon="external"></i>用下载工具打开</a><button class="button" id="copyLink"><i data-icon="copy"></i>复制磁力</button><button class="plain" id="forQuark">用夸克</button></div><p id="openHelp" class="note" role="status">点「用下载工具打开」，由设备选择已安装的软件。</p><label class="launch-pref"><input type="checkbox" id="directOpen"> 在输入框按 Ctrl / ⌘ + Enter 还原单条磁力时，直接打开下载工具</label><div class="row" id="quarkActions" hidden><a href="quark://" class="button" id="quarkApp">打开夸克 App</a><a href="https://pan.quark.cn/" target="_blank" rel="noopener noreferrer" class="plain">打开夸克网盘网页版</a></div></div>
@@ -540,6 +540,16 @@ const NightEffects = (() => {
   const glass = document.getElementById('screenEffect');
   const raw = document.getElementById('raw');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const allowSplash=document.getElementById('allowSplash');
+  function updateMotionSetting(){
+    document.getElementById('reducedSplashPref').hidden=!motion.matches;
+    stop();
+  }
+  try{allowSplash.checked=localStorage.getItem('luoyue.radio.allowSplash')==='1';}catch{}
+  allowSplash.addEventListener('change',()=>{
+    try{localStorage.setItem('luoyue.radio.allowSplash',allowSplash.checked?'1':'0');}catch{}
+    if(!allowSplash.checked && motion.matches)stop();
+  });
   const handholds = ['raw','out','copyResult','copyLink','openMagnet','founderSpeech'];
   const tau = Math.PI * 2;
   const flightSpeed=.70, dripSpeed=.79;
@@ -674,7 +684,7 @@ const NightEffects = (() => {
     const ink=ctx.createRadialGradient(-.22*r,-.31*r,.07*r,0,0,r*1.46);
     ink.addColorStop(0,'rgba(255,254,243,.98)');ink.addColorStop(.54,'rgba(249,247,229,.95)');
     ink.addColorStop(.84,'rgba(229,228,211,.82)');ink.addColorStop(1,'rgba(159,157,143,.52)');
-    const l=s.lobes, last=l.at(-1);
+    const l=s.lobes, last=l[l.length-1];
     ctx.beginPath();ctx.moveTo((last[0]+l[0][0])/2,(last[1]+l[0][1])/2);
     l.forEach(([a,b],i)=>{const n=l[(i+1)%l.length];ctx.quadraticCurveTo(a,b,(a+n[0])/2,(b+n[1])/2);});
     ctx.closePath();ctx.shadowColor='rgba(66,60,45,.16)';ctx.shadowBlur=1.5;ctx.shadowOffsetY=1;
@@ -717,7 +727,7 @@ const NightEffects = (() => {
   }
   function play(kind) {
     stop();
-    if(motion.matches || document.hidden)return;
+    if(document.hidden || (motion.matches && !(kind==='splash' && allowSplash.checked)))return;
     const ctx=glass.getContext('2d');
     if(!ctx)return;
     glass.hidden=false;fitGlass();
@@ -732,9 +742,13 @@ const NightEffects = (() => {
     const reach=Math.hypot(Math.max(x,width-x),Math.max(y,height-y)/.87);
     // Let the eye follow the airborne ribbon, then give the drips more time on the glass.
     const duration=spray ? Math.max(...spray.map(s=>s.launch+s.flight))+impactFadeEnd/dripSpeed : 850;
-    const since=performance.now();
+    // Native paste menus can suspend rendering. Start the clock on the first
+    // drawable frame, so dismissing the menu cannot skip the complete effect.
+    let previousFrame, visibleTime=0;
     function paint(now) {
-      const elapsed=(now-since)*(spray?flightSpeed:1);
+      if(previousFrame!==undefined)visibleTime+=Math.min(now-previousFrame,100);
+      previousFrame=now;
+      const elapsed=visibleTime*(spray?flightSpeed:1);
       if(elapsed>=duration){stop();return;}
       ctx.clearRect(0,0,width,height);
       if(spray) {
@@ -757,7 +771,9 @@ const NightEffects = (() => {
     }
     frame=requestAnimationFrame(paint);
   }
-  motion.addEventListener?.('change',stop);
+  updateMotionSetting();
+  if(motion.addEventListener)motion.addEventListener('change',updateMotionSetting);
+  else motion.addListener(updateMotionSetting);
   window.addEventListener('resize',fitGlass);
   window.visualViewport?.addEventListener('resize',fitGlass);
   window.visualViewport?.addEventListener('scroll',fitGlass);
@@ -988,7 +1004,7 @@ $('forQuark').onclick=()=>copySelectedLink(true);$('copyLink').onclick=()=>copyS
 $('quarkApp').onclick=()=>{$('openHelp').textContent='若夸克没有打开，可手动打开 App，或选网页版后粘贴磁力。';};
 $('copyResult').onclick=()=>copyResult();
 $('clear').onclick=()=>{cancelEdit();$('raw').value='';resetOutput();$('raw').focus();};
-function finishPaste(op) {
+function showImportFeedback(op) {
   if(op==='decode'){
     document.dispatchEvent(new Event('luoyue:decoded-paste'));
     NightEffects.play('splash');
@@ -998,21 +1014,30 @@ function queueInput(paste) {
   clearTimeout(editTimer);
   editTimer=setTimeout(()=>{
     const source=$('raw').value;
+    if(resultType && source===lastSource){cancelEdit();return;}
     const op=convert(undefined,paste,false,!paste);
-    if(paste && op){
+    // Keyboard clipboard panels and IMEs may commit a whole message as ordinary
+    // text. A successful decode is sufficient for feedback, regardless of inputType.
+    if(op==='decode' || (op==='encode' && paste)){
+      if(op==='decode')typedDraft=false;
       try {rememberConverted(clipboardSource(source));} catch {}
-      finishPaste(op);
+      showImportFeedback(op);
     }
   },paste?0:450);
 }
-$('raw').addEventListener('paste',()=>{pastePending=true;queueInput(true);});
+$('raw').addEventListener('paste',()=>{
+  pastePending=true;
+  if(!composing)queueInput(true);
+});
 $('raw').addEventListener('input',e=>{
+  if(!pastePending && resultType && $('raw').value===lastSource)return;
   typedDraft=!(pastePending || e.inputType==='insertFromPaste');
   resetOutput();
-  if(!composing && !e.isComposing)queueInput(pastePending || e.inputType==='insertFromPaste');
+  if(e.inputType==='insertFromPaste')pastePending=true;
+  if(!composing && !e.isComposing)queueInput(pastePending);
 });
 $('raw').addEventListener('compositionstart',()=>{composing=true;cancelEdit();});
-$('raw').addEventListener('compositionend',()=>{composing=false;queueInput(false);});
+$('raw').addEventListener('compositionend',()=>{composing=false;queueInput(pastePending);});
 $('raw').addEventListener('keydown',e=>{
   if(!composing && !e.isComposing && e.key==='Enter' && (e.metaKey||e.ctrlKey)) {
     e.preventDefault();convert(undefined,true,true);
@@ -1080,7 +1105,7 @@ async function importClipboard(automatic) {
   const op=convert(undefined,!automatic);
   if(op){
     convertedItems.add(key);
-    finishPaste(op);
+    showImportFeedback(op);
     hint.textContent=automatic?'已从剪贴板自动导入。':'已从剪贴板导入。';
   }
 }
