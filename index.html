@@ -526,7 +526,7 @@ try { document.documentElement.dataset.sky=localStorage.getItem('luoyue.radio.pa
 <form id="msgForm"><div class="message-label"><label for="msg">张嘴开黄腔</label><span class="micro" id="remaining">0 / 60</span></div><textarea id="msg" maxlength="240" rows="2" placeholder="来句带荤的，看看谁先捂裤裆…" required></textarea><div class="sendline"><label class="nickbox"><i data-icon="user"></i><input id="nick" maxlength="48" aria-label="群友花名（昵称，选填）" placeholder="花名（选填）"></label><button class="button send" id="send" disabled><i data-icon="send"></i>喷到墙上</button></div><p id="msgStatus" class="note" role="status"></p></form>
 <details class="recent"><summary>墙上的黄腔 <span id="msgCount">0</span></summary><ol id="history"></ol></details>
 <div class="crew-bar"><label class="switchlabel"><input type="checkbox" id="funAuto" checked> 随机黄段子</label><label class="density-label" for="skyDensity">喷射频率 <select id="skyDensity"><option value="normal">慢撸</option><option value="lively" selected>狂射</option></select></label><button class="plain" id="rollEntry" aria-haspopup="dialog" aria-controls="club" aria-expanded="false"><i data-icon="dice"></i>床头翻牌</button></div></div></section>
-<section class="counts panel" aria-labelledby="statTitle"><div class="counts-head"><h2 id="statTitle">撸管功德簿</h2><span class="micro" id="statScope" aria-live="polite">发布时记录 · 正在同步</span></div><dl class="stat-grid">
+<section class="counts panel" aria-labelledby="statTitle"><div class="counts-head"><h2 id="statTitle">撸管功德簿</h2><span class="micro" id="statScope" aria-live="polite">发布时记录 · 正在同步</span></div><button type="button" class="plain" id="recoverCounts" hidden>到备用入口补传</button><p id="recoverStatus" class="micro" role="status" hidden></p><dl class="stat-grid">
 <div><dt>鸡巴报到次数<small>打开或刷新</small></dt><dd data-stat="visits">1,950</dd></div><div><dt>到场老嫖客<small>按浏览器去重</small></dt><dd data-stat="visitors">691</dd></div><div><dt>撸管总手数<small>功能点击</small></dt><dd data-stat="clicks">2,014</dd></div><div><dt>内射出货次数<small>成功生成罗曰</small></dt><dd data-stat="encodes">12</dd></div><div><dt>扒光露屌次数<small>成功还原原文</small></dt><dd data-stat="decodes">26</dd></div></dl><p class="stat-foot">本页射了 <strong id="tabConversions">0</strong> 回（加解密）</p><details class="stat-history"><summary>这笔骚账怎么算？</summary><p id="legacyStat"></p><p>每次打开或刷新都算一次访问。同一浏览器编号只算一位访客，换设备、换浏览器或清除站点数据可能另计。</p><p>点按钮、链接、展开项、复选框或改选菜单，算一次功能操作。粘贴或输入后自动转译，每成功一次就记一次生成或还原。点复制按钮只计功能点击。</p></details></section>
 </div>
 <dialog class="panel lower tool-dialog" id="poetry" aria-labelledby="poemTitle"><div class="panel-head"><div class="title-pair"><span class="tile lilac"><i data-icon="feather"></i></span><h2 id="poemTitle">床笫藏头诗</h2></div><button class="plain close-extra" data-target="poetry">关闭</button></div><div class="pad"><div class="segments duo" role="group" aria-label="藏头诗功能"><button data-poem="write" aria-pressed="true">生成诗句</button><button data-poem="read" aria-pressed="false">读回字符</button></div>
@@ -534,7 +534,7 @@ try { document.documentElement.dataset.sky=localStorage.getItem('luoyue.radio.pa
 <div class="poem-paper" id="poemPaper"><p>藏好字符，等群友来拆这封骚情书。</p></div><p id="poemHint" class="note" role="status"></p><div class="row" id="poemActions" hidden><button class="button" id="reroll"><i data-icon="shuffle"></i>再骚一首</button><button class="button" id="copyPoem"><i data-icon="copy"></i>复制诗句</button><button class="button primary" id="poemToMain">给它戴套转罗曰</button></div></div>
 <div id="poemRead" hidden><div class="labelrow"><label for="poemIn">收到的情诗</label></div><textarea id="poemIn" rows="3" placeholder="贴上群友递来的整首情诗…"></textarea><div class="labelrow"><label for="poemOut">藏在诗里的字符</label></div><input id="poemOut" class="full" readonly><p id="readHint" class="note" role="status"></p><button class="button" id="copyLetters" hidden>复制字符</button></div></div></dialog>
 <dialog class="panel lower tool-dialog" id="club" aria-labelledby="clubTitle"><div class="panel-head"><div class="title-pair"><span class="tile sand"><i data-icon="dice"></i></span><h2 id="clubTitle">床头翻牌</h2></div><button class="plain close-extra" data-target="club">关闭</button></div><div class="pad"><p class="clubline" id="rollText" role="status">今晚翻谁的牌来讲黄段子？</p><div class="row"><button class="button primary" id="roll"><i data-icon="dice"></i>翻一张牌</button><button class="button" id="rollToMain" hidden>给它戴套转罗曰</button><button class="button" id="party">喊人开黄腔</button></div></div></dialog>
-</main><footer class="wrap"><div class="footbrand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiAgPHBhdGggZmlsbD0iIzZmMjk0NiIgZD0iTTE3IDVoMzBjOCAwIDEzIDUgMTMgMTN2MjBjMCA4LTUgMTMtMTMgMTNIMzBMMTMgNjFsMi0xMUM4IDQ5IDQgNDUgNCAzOFYxOEM0IDEwIDkgNSAxNyA1WiIvPgogIDxwYXRoIGZpbGw9IiNiZDQ2NjQiIGQ9Ik0xNyA1aDMwYzggMCAxMyA1IDEzIDEzdjE1YzAgOC01IDEzLTEzIDEzSDI4TDE2IDUzbDEtOEM5IDQ1IDQgNDEgNCAzM1YxOEM0IDEwIDkgNSAxNyA1WiIvPgogIDxwYXRoIGZpbGw9IiNmZmYxZDciIGQ9Ik0xNCAyNnE0LTExIDE1LTZsLTIgNXEtNi0zLTkgNFptMjAtN3E1LTYgMTMtMmwtMiA1cS01LTItOCAyWiIvPgogIDxwYXRoIGZpbGw9IiNmZmU0YzgiIGQ9Ik0yMSAzNHExMiA0IDI0LTYtNCAxMi0xNSAxMi02IDAtOS02WiIvPgogIDxwYXRoIGZpbGw9IiNmZmQ0OGUiIHN0cm9rZT0iIzZmMjk0NiIgc3Ryb2tlLXdpZHRoPSIxLjYiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGQ9Im01MiAxIDIuNiA2LjZMNjEgMTBsLTYuMyAyLjZMNTIgMTlsLTIuNS02LjRMNDMgMTBsNi41LTIuNFoiLz4KPC9zdmc+Cg==" width="24" height="24" alt="">罗曰密笺</div><span>关门开撸，转译只在本机</span></footer>
+</main><footer class="wrap"><div class="footbrand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiAgPHBhdGggZmlsbD0iIzZmMjk0NiIgZD0iTTE3IDVoMzBjOCAwIDEzIDUgMTMgMTN2MjBjMCA4LTUgMTMtMTMgMTNIMzBMMTMgNjFsMi0xMUM4IDQ5IDQgNDUgNCAzOFYxOEM0IDEwIDkgNSAxNyA1WiIvPgogIDxwYXRoIGZpbGw9IiNiZDQ2NjQiIGQ9Ik0xNyA1aDMwYzggMCAxMyA1IDEzIDEzdjE1YzAgOC01IDEzLTEzIDEzSDI4TDE2IDUzbDEtOEM5IDQ1IDQgNDEgNCAzM1YxOEM0IDEwIDkgNSAxNyA1WiIvPgogIDxwYXRoIGZpbGw9IiNmZmYxZDciIGQ9Ik0xNCAyNnE0LTExIDE1LTZsLTIgNXEtNi0zLTkgNFptMjAtN3E1LTYgMTMtMmwtMiA1cS01LTItOCAyWiIvPgogIDxwYXRoIGZpbGw9IiNmZmU0YzgiIGQ9Ik0yMSAzNHExMiA0IDI0LTYtNCAxMi0xNSAxMi02IDAtOS02WiIvPgogIDxwYXRoIGZpbGw9IiNmZmQ0OGUiIHN0cm9rZT0iIzZmMjk0NiIgc3Ryb2tlLXdpZHRoPSIxLjYiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGQ9Im01MiAxIDIuNiA2LjZMNjEgMTBsLTYuMyAyLjZMNTIgMTlsLTIuNS02LjRMNDMgMTBsNi41LTIuNFoiLz4KPC9zdmc+Cg==" width="24" height="24" alt="">罗曰密笺</div><a id="otherEntry" href="https://luoyue-board-p4x64.pages.dev/">备用入口</a><span>关门开撸，转译只在本机</span></footer>
 <script type="application/json" id="statsSnapshot">{"asOf":"2026-11-28T13:04:47+00:00","stats":{"visits":202,"visitors":148,"clicks":719,"encodes":12,"decodes":26,"likes":561},"legacy":{"visits":1748,"visitors":543,"clicks":1295}}</script><script>'use strict';
 const NightEffects = (() => {
   const glass = document.getElementById('screenEffect');
@@ -1140,7 +1140,12 @@ setTimeout(enterPage,0);
 
 const SiteStats = (() => {
   const githubPage=location.origin==='https://p4x64.github.io' && location.pathname.startsWith('/luoyue/');
-  const statsURL=githubPage?'https://luoyue-community-counts.space-5959.chatgpt.site/api/stats':'./api/stats';
+  const mirror='https://luoyue-board-p4x64.pages.dev';
+  const mirrorPage=location.origin===mirror;
+  const gateway='https://luoyue-community-counts.space-5959.chatgpt.site/api/stats';
+  const publicRoute=githubPage || mirrorPage;
+  const routes=publicRoute?[mirror+'/api/stats',gateway]:['./api/stats'];
+  let preferred=0, tapTimer=0;
   const onDisk = location.protocol === 'file:';
   let scope = onDisk ? 'local' : 'connecting';
   let updating = false, timer = 0, counts, sharedClient;
@@ -1148,7 +1153,7 @@ const SiteStats = (() => {
   const unconfirmed = new Map();
   const durableEvents = new Set();
   const snapshot=JSON.parse($('statsSnapshot').textContent);
-  const publicStats=githubPage || location.hostname==='luoyue-board-radio.space-5959.chatgpt.site';
+  const publicStats=publicRoute || location.hostname==='luoyue-board-radio.space-5959.chatgpt.site';
   let label='连接中', nextSyncAt=0, syncAgain=false, retryMs=1000;
   const statNames = {visit:'visits', click:'clicks', encode:'encodes', decode:'decodes',like:'likes'};
   // The original footer snapshot predates the event log. Keep its totals immutable so
@@ -1311,6 +1316,7 @@ const SiteStats = (() => {
     if(n)el.dataset.pending='+'+n;
     else delete el.dataset.pending;
   }
+  let recoveryNeeded=false;
   function draw(data, status) {
     label=status;
     const waiting={...blank()};
@@ -1320,13 +1326,14 @@ const SiteStats = (() => {
     }
     const standalone=scope==='local';
     $('likeLuo').disabled=scope==='connecting' && !publicStats;
-    $('likeAction').textContent=standalone?'去网页版顶':'顶瓜瓜';
+    $('likeAction').textContent=standalone?'去网页版顶':tapTimer?'顶到了':'顶瓜瓜';
     $('likeLuo').setAttribute('aria-label',standalone?'打开网页版，给地瓜点赞':'顶瓜瓜，可连续点赞');
     $('likeLuo').title=standalone?'打开网页版，参与全站累计点赞':'点一下，给地瓜加一赞';
     $('likeScope').textContent=waiting.likes?'点赞待同步':'全群射了地瓜';
     $('luoLikes').textContent=!standalone && counts ? format(counts.likes) : '—';
     pendingMark($('luoLikes'),waiting.likes);
     $('founderTally').classList.toggle('long-count',$('luoLikes').textContent.length>5);
+    $('recoverCounts').hidden=!(githubPage && recoveryNeeded && unconfirmed.size);
     $('statScope').textContent=unconfirmed.size?status+' · '+unconfirmed.size+' 项待同步':status;
     $('statScope').title=status.startsWith('发布时记录')?'快照时间 '+snapshot.asOf:'';
 
@@ -1349,14 +1356,33 @@ const SiteStats = (() => {
     if(scope!=='shared' || !sharedClient || !exitEvents.size || !navigator.sendBeacon)return;
     const body=JSON.stringify({client:sharedClient,events:[...exitEvents.values()]});
     // A beacon has no acknowledgement. Keep these IDs in the durable queue for retry.
-    if(githubPage){
-      void fetch(statsURL,{method:'POST',credentials:'omit',headers:{'Content-Type':'text/plain;charset=UTF-8'},body,keepalive:true}).catch(()=>{});
-    }else navigator.sendBeacon(statsURL,new Blob([body],{type:'application/json'}));
+    if(publicRoute){
+      void fetch(routes[preferred],{method:'POST',credentials:'omit',headers:{'Content-Type':'text/plain;charset=UTF-8'},body,keepalive:true}).catch(()=>{});
+    }else navigator.sendBeacon(routes[0],new Blob([body],{type:'application/json'}));
+  }
+  async function fetchCounts(options){
+    let lastError;
+    for(let attempt=0;attempt<routes.length;attempt++){
+      const index=(preferred+attempt)%routes.length;
+      const controller=typeof AbortController==='function'?new AbortController():null;
+      const timer=controller?setTimeout(()=>controller.abort(),attempt===0 && routes.length>1?6000:15000):0;
+      try{
+        const response=await fetch(routes[index],{...options,signal:controller?.signal,credentials:publicRoute?'omit':'same-origin'});
+        if(!publicStats && scope==='connecting' && (response.status===404 || response.status===405 || (response.ok && !response.headers.get('content-type')?.includes('application/json'))))return null;
+        if(!response.ok)throw new Error('统计服务 '+response.status);
+        const {stats}=await response.json();
+        if(!validCounts(stats))throw new Error('统计格式无效');
+        preferred=index;
+        return stats;
+      }catch(error){lastError=error;}
+      finally{clearTimeout(timer);}
+    }
+    throw lastError;
   }
   async function sync(){
     if(updating){syncAgain=true;return;}
     updating=true;
-    let timeout,failed=false;
+    let failed=false;
     try{
       if(githubPage)await stageOldGitHubEvents();
       const batch=await savedBatch();
@@ -1364,24 +1390,16 @@ const SiteStats = (() => {
       for(const e of batch.events){unconfirmed.set(e.id,e.kind);durableEvents.add(e.id);}
       draw(counts,label);
       const options={headers:{Accept:'application/json'},cache:'no-store'};
-      if(typeof AbortController!=='undefined'){
-        const controller=new AbortController();
-        options.signal=controller.signal;
-        timeout=setTimeout(()=>controller.abort(),15000);
-      }
       // Check the endpoint before sending events to a static copy of the page.
       const sending=(publicStats || scope==='shared') && batch.events.length>0;
       if(sending){
-        options.method='POST';options.keepalive=true;options.headers['Content-Type']=githubPage?'text/plain;charset=UTF-8':'application/json';
+        options.method='POST';options.headers['Content-Type']=publicRoute?'text/plain;charset=UTF-8':'application/json';
         options.body=JSON.stringify({client:batch.client,events:batch.events});
       }
-      const res=await fetch(statsURL,{...options,credentials:githubPage?'omit':'same-origin'});
-      if(!publicStats && scope==='connecting' && (res.status===404||res.status===405||(res.ok&&!res.headers.get('content-type')?.includes('application/json')))){
+      const stats=await fetchCounts(options);
+      if(!stats){
         scope='local';unconfirmed.clear();await acknowledge([],true);draw((await savedBatch()).totals,localLabel);return;
       }
-      if(!res.ok)throw new Error();
-      const {stats}=await res.json();
-      if(!validCounts(stats))throw new Error();
       scope='shared';sharedClient=batch.client;
       if(sending){
         await acknowledge(batch.events);
@@ -1399,21 +1417,79 @@ const SiteStats = (() => {
           }
         });
       }
-      retryMs=1000;
+      recoveryNeeded=false;retryMs=1000;
       counts=stats;
       if(publicStats)pref.set('shared-counts',JSON.stringify(stats));
       draw(counts,'全站累计');
       if((await savedBatch()).events.length || (githubPage && sending && batch.events.length===40))schedule(50);
     }catch{
-      failed=true;
+      recoveryNeeded=true;failed=true;
       draw(counts,'等待同步');
       schedule(retryMs);
       retryMs=Math.min(retryMs*2,15000);
     }finally{
-      clearTimeout(timeout);updating=false;
+      updating=false;
       if(syncAgain && !failed)schedule(0);
       syncAgain=false;
     }
+  }
+  // Some mobile proxy rules block all third-party requests from GitHub. On a
+  // user gesture, hand the same queued IDs to a first-party mirror tab.
+  const githubOrigin='https://p4x64.github.io';
+  let recoveryTab, transfer, recoveryTotal=0;
+  function recoveryStatus(message){
+    $('recoverStatus').hidden=false;$('recoverStatus').textContent=message;
+  }
+  $('recoverCounts').onclick=()=>{
+    transfer=null;recoveryTotal=0;
+    recoveryTab=window.open(mirror+'/?recover=1','luoyue_counts_recovery');
+    recoveryStatus(recoveryTab?'请保持原页打开，备用入口将补传记录。':'请允许打开备用入口后再试。');
+  };
+  async function offerBatch(){
+    await stageOldGitHubEvents();
+    const {client,events}=await savedBatch();
+    if(!events.length){
+      recoveryTab.postMessage({type:'luoyue-done',total:recoveryTotal},mirror);
+      recoveryStatus('已补传完毕。');transfer=null;return;
+    }
+    transfer={key:uuid(),client,events:events.map(({id,kind})=>({id,kind}))};
+    recoveryTab.postMessage({type:'luoyue-submit',...transfer},mirror);
+  }
+  const recovering=mirrorPage && new URLSearchParams(location.search).get('recover')==='1' && window.opener;
+  window.addEventListener('message',async e=>{
+    const m=e.data;
+    if(!m || typeof m!=='object')return;
+    if(githubPage && recoveryTab && e.source===recoveryTab && e.origin===mirror){
+      try{
+        if(m.type==='luoyue-ready' && !transfer){await offerBatch();return;}
+        if(m.type==='luoyue-error'){transfer=null;recoveryStatus('补传暂未成功，记录仍保存在这里。');return;}
+        if(m.type!=='luoyue-receipt'||!transfer||transfer.key!==m.key||!validCounts(m.stats))return;
+        const batch=transfer.events;transfer=null;
+        await acknowledge(batch);
+        for(const {id} of batch){unconfirmed.delete(id);durableEvents.delete(id);}
+        recoveryTotal+=batch.length;counts=m.stats;scope='shared';
+        pref.set('shared-counts',JSON.stringify(counts));draw(counts,'全站累计');
+        await offerBatch();
+      }catch{transfer=null;recoveryStatus('记录仍保存在原页，可再次补传。');}
+    }else if(recovering && e.source===window.opener && e.origin===githubOrigin){
+      if(m.type==='luoyue-done'){
+        recoveryStatus('原页记录已同步，可返回原页。');return;
+      }
+      if(m.type!=='luoyue-submit'||typeof m.key!=='string'||typeof m.client!=='string'||!Array.isArray(m.events)||!m.events.length||m.events.length>40)return;
+      try{
+        const stats=await fetchCounts({method:'POST',cache:'no-store',headers:{'Content-Type':'text/plain;charset=UTF-8'},
+          body:JSON.stringify({client:m.client,events:m.events.map(({id,kind})=>({id,kind}))})});
+        window.opener.postMessage({type:'luoyue-receipt',key:m.key,stats},githubOrigin);
+        schedule(0);
+      }catch{
+        recoveryStatus('备用线路暂未连通，原页仍保留记录。');
+        window.opener.postMessage({type:'luoyue-error'},githubOrigin);
+      }
+    }
+  });
+  if(recovering){
+    recoveryStatus('正在接收原页的待同步记录…');
+    window.opener.postMessage({type:'luoyue-ready'},githubOrigin);
   }
   let tabCount=0;
   try{tabCount=Math.max(0,Number(sessionStorage.getItem('luoyue.radio.tab-conversions'))||0);}catch{}
@@ -1543,7 +1619,7 @@ const SiteStats = (() => {
   function cancelReaction(){
     clearTimeout(impactTimer);clearTimeout(resetFace);
     for(const el of stage.querySelectorAll('.like-flash,.impact-glint'))el.remove();
-    for(const animation of portrait.getAnimations())animation.cancel();
+    for(const animation of portrait.getAnimations?.() || [])animation.cancel();
   }
   const speech=$('founderSpeech');
   const asides=[
@@ -1576,7 +1652,7 @@ const SiteStats = (() => {
     speech.hidden=false;
     if(!reducedMotion.matches){
       portrait.animate([{transform:'none'},{transform:'rotate(-3deg) translateY(-2px)',offset:.38},{transform:'none'}],{duration:530,easing:'ease-out'});
-      for(const active of speech.getAnimations())active.cancel();
+      for(const active of speech.getAnimations?.() || [])active.cancel();
       speech.animate([{opacity:0,transform:'translateY(3px) scale(.96)'},{opacity:1,transform:'none'}],{duration:170,easing:'ease-out'});
     }
     resetFace=setTimeout(dismissAside,4400);
@@ -1597,7 +1673,7 @@ const SiteStats = (() => {
         speech.hidden=false;
       }
     }
-    if(reducedMotion.matches){reveal();}
+    if(reducedMotion.matches || !portrait.animate){reveal();}
     else{
       showBump();
       portrait.animate([{transform:'none'},{transform:'translate(2px,1px) rotate(1deg)',offset:.44},
@@ -1628,6 +1704,8 @@ const SiteStats = (() => {
       return;
     }
     if(scope!=='shared' && !publicStats)return;
+    clearTimeout(tapTimer);
+    tapTimer=setTimeout(()=>{tapTimer=0;$('likeAction').textContent='顶瓜瓜';},900);
     record('like');
     react();
   });
@@ -1655,6 +1733,10 @@ const SiteStats = (() => {
     window.addEventListener('storage',e=>{
       if(e.key==='luoyue.radio.shared-counts')schedule(0);
     });
+  }
+  if(mirrorPage){
+    $('otherEntry').textContent='GitHub 主站';
+    $('otherEntry').href='https://p4x64.github.io/luoyue/';
   }
   draw(counts,onDisk?localLabel:label);
   record('visit');
