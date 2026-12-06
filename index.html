@@ -1146,9 +1146,8 @@ const SiteStats = (() => {
   const githubPage=location.origin==='https://p4x64.github.io' && location.pathname.startsWith('/luoyue/');
   const mirror='https://luoyue-board-p4x64.pages.dev';
   const mirrorPage=location.origin===mirror;
-  const gateway='https://luoyue-community-counts.space-5959.chatgpt.site/api/stats';
   const publicRoute=githubPage || mirrorPage;
-  const routes=publicRoute?[mirror+'/api/stats',gateway]:['./api/stats'];
+  const routes=publicRoute?[mirror+'/api/stats']:['./api/stats'];
   let preferred=0, tapTimer=0;
   const onDisk = location.protocol === 'file:';
   let scope = onDisk ? 'local' : 'connecting';
@@ -1188,8 +1187,8 @@ const SiteStats = (() => {
     });
   }
   function increment(totals, kind) {
+    totals[statNames[kind]]++;
     if(kind==='like')totals.clicks++;
-    else totals[statNames[kind]]++;
     if(kind==='visit') totals.visitors=1;
     return totals;
   }
@@ -1723,7 +1722,7 @@ const SiteStats = (() => {
   window.addEventListener('pagehide',flushOnExit);
   window.addEventListener('online',()=>schedule());
   window.addEventListener('focus',()=>schedule());
-  setInterval(()=>{if(!document.hidden)void sync();},15000);
+  setInterval(()=>{if(!document.hidden && !updating && !timer && scope!=='local')schedule(0);},3000);
   for(const e of uncommittedEvents())record(e.kind,e.id,e.key);
   if(publicStats){
     counts=snapshot.stats;label='发布时记录 · 正在同步';
