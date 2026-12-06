@@ -1165,7 +1165,9 @@ const SiteStats = (() => {
   const format = value => value.toLocaleString('zh-CN');
   $('legacyStat').textContent = '旧站记录：点击 '+format(legacy.clicks)+' 次，访问 '+format(legacy.visits)+' 次，访客 '+format(legacy.visitors)+'。旧版访问和访客底数与当时的估算公式相符。此后按页面实际操作累加，生成与还原各自记账。';
   const blank = () => ({visits:0, visitors:0, clicks:0, encodes:0, decodes:0, likes:0});
-  const memory = {client:pref.get('activity-client', '') || uuid(), totals:blank(), events:[]};
+  // Mark newly created activity separately from restored UUIDv4 journals.
+  const freshId=()=>uuid().replace(/^(.{14})./,(_,prefix)=>prefix+'8');
+  const memory = {client:pref.get('activity-client', '') || freshId(), totals:blank(), events:[]};
   const database = new Promise(resolve => {
     try {
       const open = indexedDB.open('luoyue-activity-v1',1);
@@ -1497,7 +1499,7 @@ const SiteStats = (() => {
   let tabCount=0;
   try{tabCount=Math.max(0,Number(sessionStorage.getItem('luoyue.radio.tab-conversions'))||0);}catch{}
   $('tabConversions').textContent=tabCount;
-  function record(kind,id=uuid(),existingKey=null){
+  function record(kind,id=freshId(),existingKey=null){
     if(!existingKey && (kind==='encode'||kind==='decode')){
       $('tabConversions').textContent=++tabCount;
       try{sessionStorage.setItem('luoyue.radio.tab-conversions',String(tabCount));}catch{}
