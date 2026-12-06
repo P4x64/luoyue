@@ -492,6 +492,9 @@ body{background-image:none}
 .founder-mark .portrait-motion img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .founder-mark .portrait-motion img[hidden]{display:none}
 .founder-mark .shoulder-anchor{position:absolute;left:56%;top:27%;width:1px;height:1px;pointer-events:none}
+
+#poetry{scroll-margin-top:85px;min-width:0}
+#poetry .poem-paper{overflow-wrap:anywhere}
 </style>
 <script>
 try { document.documentElement.dataset.sky=localStorage.getItem('luoyue.radio.paused')==='1'||matchMedia('(prefers-reduced-motion: reduce)').matches?'off':'on'; document.documentElement.dataset.theme = localStorage.getItem('luoyue.radio.theme') || localStorage.getItem('luoyue_board_theme_mode_v1') || 'auto'; } catch {}</script></head>
@@ -500,7 +503,7 @@ try { document.documentElement.dataset.sky=localStorage.getItem('luoyue.radio.pa
 <div id="sky" aria-hidden="true"></div>
 <canvas id="screenEffect" aria-hidden="true" hidden></canvas>
 <header class="top"><div class="wrap mast"><a class="brand" href="#home" aria-label="三星全球董事会交流群专用，返回首页"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiAgPHBhdGggZmlsbD0iIzZmMjk0NiIgZD0iTTE3IDVoMzBjOCAwIDEzIDUgMTMgMTN2MjBjMCA4LTUgMTMtMTMgMTNIMzBMMTMgNjFsMi0xMUM4IDQ5IDQgNDUgNCAzOFYxOEM0IDEwIDkgNSAxNyA1WiIvPgogIDxwYXRoIGZpbGw9IiNiZDQ2NjQiIGQ9Ik0xNyA1aDMwYzggMCAxMyA1IDEzIDEzdjE1YzAgOC01IDEzLTEzIDEzSDI4TDE2IDUzbDEtOEM5IDQ1IDQgNDEgNCAzM1YxOEM0IDEwIDkgNSAxNyA1WiIvPgogIDxwYXRoIGZpbGw9IiNmZmYxZDciIGQ9Ik0xNCAyNnE0LTExIDE1LTZsLTIgNXEtNi0zLTkgNFptMjAtN3E1LTYgMTMtMmwtMiA1cS01LTItOCAyWiIvPgogIDxwYXRoIGZpbGw9IiNmZmU0YzgiIGQ9Ik0yMSAzNHExMiA0IDI0LTYtNCAxMi0xNSAxMi02IDAtOS02WiIvPgogIDxwYXRoIGZpbGw9IiNmZmQ0OGUiIHN0cm9rZT0iIzZmMjk0NiIgc3Ryb2tlLXdpZHRoPSIxLjYiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGQ9Im01MiAxIDIuNiA2LjZMNjEgMTBsLTYuMyAyLjZMNTIgMTlsLTIuNS02LjRMNDMgMTBsNi41LTIuNFoiLz4KPC9zdmc+Cg==" width="38" height="38" alt=""><strong role="heading" aria-level="1">三星全球董事会<span class="brand-tail">交流群专用</span></strong></a>
-<nav aria-label="主导航"><a href="#air" aria-label="群友黄腔墙"><span class="nav-group-prefix">群友</span>黄腔</a><button id="poemEntry" type="button" aria-haspopup="dialog" aria-controls="poetry" aria-expanded="false" title="床笫藏头诗">藏头诗</button><button type="button" class="plain motion-toggle" id="pause" aria-pressed="false" title="暂停或继续全屏动态"><i data-icon="pause"></i><span>暂停弹幕</span></button></nav>
+<nav aria-label="主导航"><a href="#poetry">藏头诗</a><button type="button" class="plain motion-toggle" id="pause" aria-pressed="false" title="暂停或继续全屏动态"><i data-icon="pause"></i><span>暂停弹幕</span></button></nav>
 <button type="button" class="theme iconbtn" id="themeBtn" aria-label="切换主题"><i data-icon="sun"></i><span>自动主题</span></button></div></header>
 <main class="wrap" id="home">
 <div class="workspace">
@@ -521,23 +524,19 @@ try { document.documentElement.dataset.sky=localStorage.getItem('luoyue.radio.pa
 <div class="labelrow"><label for="raw">裤裆里的料 <small class="auto-hint">自动识别</small></label><div class="input-tools"><button id="clear" class="plain quiet" title="清空输入和结果" hidden>拔出擦净</button><button id="prefs" aria-expanded="false" aria-controls="prefsBox" class="plain"><i data-icon="settings"></i>床技设置</button></div></div>
 <textarea id="raw" rows="3" placeholder="第一格塞进磁力或罗曰，下一格等着出货……" spellcheck="false"></textarea>
 <div class="input-options"><div class="clipboard-row"><button type="button" id="readClipboard" class="plain"><i data-icon="clipboard"></i>读取剪贴板</button><span id="clipboardHint" class="micro" role="status"></span></div>
-<div id="prefsBox" class="prefs" hidden><label><input type="checkbox" id="clean" checked> 磁力脱水（去掉 &amp; 及后续内容）</label><label><input type="checkbox" id="autoCopy" checked> 粘贴出货后自动复制</label><label><input type="checkbox" id="autoRead" checked> 已授权时，打开或切回页面时自动读取新的罗曰或磁力</label><label id="reducedSplashPref" hidden><input type="checkbox" id="allowSplash"> 系统减弱动态时仍播放还原特效</label></div></div>
+<div id="prefsBox" class="prefs" hidden><label><input type="checkbox" id="clean" checked> 磁力脱水（去掉 &amp; 及后续内容）</label><label><input type="checkbox" id="autoCopy" checked> 粘贴出货后自动复制</label><label><input type="checkbox" id="autoRead" checked> 已授权时，打开或切回页面时自动读取新的罗曰或磁力</label><label id="reducedSplashPref" hidden><input type="checkbox" id="allowSplash"> 系统减弱动态时仍播放还原特效</label><div class="crew-bar"><label class="switchlabel"><input type="checkbox" id="funAuto" checked> 随机黄段子</label><label class="density-label" for="skyDensity">喷射频率 <select id="skyDensity"><option value="normal">慢撸</option><option value="lively" selected>狂射</option></select></label><button class="plain" id="rollEntry" aria-haspopup="dialog" aria-controls="club" aria-expanded="false"><i data-icon="dice"></i>床头翻牌</button></div></div></div>
 </div><div class="result" id="resultBox"><div class="labelrow"><label for="out" id="outLabel">射后验货</label><span id="convertStatus" class="micro" role="status"></span></div><textarea id="out" aria-labelledby="outLabel" rows="3" readonly placeholder="干完看这里，罗曰和原文从这儿出货。"></textarea><div id="resultActions" hidden><button class="button copy" id="copyResult"><i data-icon="copy"></i><span>复制结果</span></button></div></div>
 </div><div id="linkPanel" class="link-panel" hidden><label for="linkSelect" id="pickLabel" hidden>选择链接 <span class="micro" id="linkCount"></span></label><select id="linkSelect" hidden></select>
 <div class="row"><a id="openMagnet" class="button primary"><i data-icon="external"></i>用下载工具打开</a><button class="button" id="copyLink"><i data-icon="copy"></i>复制磁力</button><button class="plain" id="forQuark">用夸克</button></div><p id="openHelp" class="note" role="status">点「用下载工具打开」，由设备选择已安装的软件。</p><label class="launch-pref"><input type="checkbox" id="directOpen"> 在输入框按 Ctrl / ⌘ + Enter 还原单条磁力时，直接打开下载工具</label><div class="row" id="quarkActions" hidden><a href="quark://" class="button" id="quarkApp">打开夸克 App</a><a href="https://pan.quark.cn/" target="_blank" rel="noopener noreferrer" class="plain">打开夸克网盘网页版</a></div></div>
 </div></section>
-<section id="air" class="panel air"><div class="panel-head"><div class="title-pair"><span class="tile mint"><i data-icon="messages"></i></span><h2>群友黄腔墙</h2></div><div class="scope"><span class="scope-dot"></span><span id="scope">连接中…</span></div></div>
-<div class="airpad">
-<form id="msgForm"><div class="message-label"><label for="msg">张嘴开黄腔</label><span class="micro" id="remaining">0 / 60</span></div><textarea id="msg" maxlength="240" rows="2" placeholder="来句带荤的，看看谁先捂裤裆…" required></textarea><div class="sendline"><label class="nickbox"><i data-icon="user"></i><input id="nick" maxlength="48" aria-label="群友花名（昵称，选填）" placeholder="花名（选填）"></label><button class="button send" id="send" disabled><i data-icon="send"></i>喷到墙上</button></div><p id="msgStatus" class="note" role="status"></p></form>
-<details class="recent"><summary>墙上的黄腔 <span id="msgCount">0</span></summary><ol id="history"></ol></details>
-<div class="crew-bar"><label class="switchlabel"><input type="checkbox" id="funAuto" checked> 随机黄段子</label><label class="density-label" for="skyDensity">喷射频率 <select id="skyDensity"><option value="normal">慢撸</option><option value="lively" selected>狂射</option></select></label><button class="plain" id="rollEntry" aria-haspopup="dialog" aria-controls="club" aria-expanded="false"><i data-icon="dice"></i>床头翻牌</button></div></div></section>
+<section class="panel air" id="poetry" aria-labelledby="poemTitle"><div class="panel-head"><div class="title-pair"><span class="tile lilac"><i data-icon="feather"></i></span><h2 id="poemTitle">藏头诗</h2></div></div><div class="pad"><div class="segments duo" role="group" aria-label="藏头诗功能"><button data-poem="write" aria-pressed="true">生成诗句</button><button data-poem="read" aria-pressed="false">读回字符</button></div>
+<p class="note">每句读第一个字。数字听同音，如「七、栖」都是 qī；字母看拼音开头，如「松」sōng 藏 S。I、U、V 分别借「爱、悠、微」的近音。编号自动去掉横杠，例如 KTB-124 会写成 KTB124。</p><div id="poemWrite"><div class="labelrow"><label for="letters">偷偷夹带的字符</label><span class="micro">字母、数字或带横杠的编号</span></div><input id="letters" class="full" placeholder="例如 KTB-124 或 luo88" autocomplete="off" spellcheck="false"><div class="row poemstyle"><label for="style">诗句风格</label><select id="style"><option value="classic">山水诗笺</option><option value="club">董事会夜话</option></select><button class="button" id="poemExample">试骚一首</button></div>
+<div class="poem-paper" id="poemPaper"><p>藏好字符，等群友来拆这封骚情书。</p></div><p id="poemHint" class="note" role="status"></p><div class="row" id="poemActions" hidden><button class="button" id="reroll"><i data-icon="shuffle"></i>再骚一首</button><button class="button" id="copyPoem"><i data-icon="copy"></i>复制诗句</button><button class="button primary" id="poemToMain">给它戴套转罗曰</button></div></div>
+<div id="poemRead" hidden><div class="labelrow"><label for="poemIn">收到的情诗</label></div><textarea id="poemIn" rows="3" placeholder="贴上群友递来的整首情诗…"></textarea><div class="labelrow"><label for="poemOut">藏在诗里的字符</label></div><input id="poemOut" class="full" readonly><p id="readHint" class="note" role="status"></p><button class="button" id="copyLetters" hidden>复制字符</button></div></div></section>
 <section class="counts panel" aria-labelledby="statTitle"><div class="counts-head"><h2 id="statTitle">撸管功德簿</h2><span class="micro" id="statScope" aria-live="polite">发布时记录 · 正在同步</span></div><button type="button" class="plain" id="recoverCounts" hidden>到备用入口补传</button><p id="recoverStatus" class="micro" role="status" hidden></p><dl class="stat-grid">
 <div><dt>鸡巴报到次数<small>打开或刷新</small></dt><dd data-stat="visits">1,950</dd></div><div><dt>到场老嫖客<small>按浏览器去重</small></dt><dd data-stat="visitors">691</dd></div><div><dt>撸管总手数<small>功能点击</small></dt><dd data-stat="clicks">2,014</dd></div><div><dt>内射出货次数<small>成功生成罗曰</small></dt><dd data-stat="encodes">12</dd></div><div><dt>扒光露屌次数<small>成功还原原文</small></dt><dd data-stat="decodes">26</dd></div></dl><p class="stat-foot">本页射了 <strong id="tabConversions">0</strong> 回（加解密）</p><details class="stat-history"><summary>这笔骚账怎么算？</summary><p id="legacyStat"></p><p>每次打开或刷新都算一次访问。同一浏览器编号只算一位访客，换设备、换浏览器或清除站点数据可能另计。</p><p>点按钮、链接、展开项、复选框或改选菜单，算一次功能操作。粘贴或输入后自动转译，每成功一次就记一次生成或还原。点复制按钮只计功能点击。</p></details></section>
 </div>
-<dialog class="panel lower tool-dialog" id="poetry" aria-labelledby="poemTitle"><div class="panel-head"><div class="title-pair"><span class="tile lilac"><i data-icon="feather"></i></span><h2 id="poemTitle">床笫藏头诗</h2></div><button class="plain close-extra" data-target="poetry">关闭</button></div><div class="pad"><div class="segments duo" role="group" aria-label="藏头诗功能"><button data-poem="write" aria-pressed="true">生成诗句</button><button data-poem="read" aria-pressed="false">读回字符</button></div>
-<p class="note">每句读第一个字。数字听同音，如「七、栖」都是 qī；字母看拼音开头，如「松」sōng 藏 S。I、U、V 分别借「爱、悠、微」的近音。编号里的横杠用「横」藏。</p><div id="poemWrite"><div class="labelrow"><label for="letters">偷偷夹带的字符</label><span class="micro">字母、数字或带横杠的编号</span></div><input id="letters" class="full" placeholder="例如 MUKC-083 或 luo88" autocomplete="off" spellcheck="false"><div class="row poemstyle"><label for="style">诗句风格</label><select id="style"><option value="classic">山水诗笺</option><option value="club">董事会夜话</option></select><button class="button" id="poemExample">试骚一首</button></div>
-<div class="poem-paper" id="poemPaper"><p>藏好字符，等群友来拆这封骚情书。</p></div><p id="poemHint" class="note" role="status"></p><div class="row" id="poemActions" hidden><button class="button" id="reroll"><i data-icon="shuffle"></i>再骚一首</button><button class="button" id="copyPoem"><i data-icon="copy"></i>复制诗句</button><button class="button primary" id="poemToMain">给它戴套转罗曰</button></div></div>
-<div id="poemRead" hidden><div class="labelrow"><label for="poemIn">收到的情诗</label></div><textarea id="poemIn" rows="3" placeholder="贴上群友递来的整首情诗…"></textarea><div class="labelrow"><label for="poemOut">藏在诗里的字符</label></div><input id="poemOut" class="full" readonly><p id="readHint" class="note" role="status"></p><button class="button" id="copyLetters" hidden>复制字符</button></div></div></dialog>
+
 <dialog class="panel lower tool-dialog" id="club" aria-labelledby="clubTitle"><div class="panel-head"><div class="title-pair"><span class="tile sand"><i data-icon="dice"></i></span><h2 id="clubTitle">床头翻牌</h2></div><button class="plain close-extra" data-target="club">关闭</button></div><div class="pad"><p class="clubline" id="rollText" role="status">今晚翻谁的牌来讲黄段子？</p><div class="row"><button class="button primary" id="roll"><i data-icon="dice"></i>翻一张牌</button><button class="button" id="rollToMain" hidden>给它戴套转罗曰</button><button class="button" id="party">喊人开黄腔</button></div></div></dialog>
 </main><footer class="wrap"><div class="footbrand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiAgPHBhdGggZmlsbD0iIzZmMjk0NiIgZD0iTTE3IDVoMzBjOCAwIDEzIDUgMTMgMTN2MjBjMCA4LTUgMTMtMTMgMTNIMzBMMTMgNjFsMi0xMUM4IDQ5IDQgNDUgNCAzOFYxOEM0IDEwIDkgNSAxNyA1WiIvPgogIDxwYXRoIGZpbGw9IiNiZDQ2NjQiIGQ9Ik0xNyA1aDMwYzggMCAxMyA1IDEzIDEzdjE1YzAgOC01IDEzLTEzIDEzSDI4TDE2IDUzbDEtOEM5IDQ1IDQgNDEgNCAzM1YxOEM0IDEwIDkgNSAxNyA1WiIvPgogIDxwYXRoIGZpbGw9IiNmZmYxZDciIGQ9Ik0xNCAyNnE0LTExIDE1LTZsLTIgNXEtNi0zLTkgNFptMjAtN3E1LTYgMTMtMmwtMiA1cS01LTItOCAyWiIvPgogIDxwYXRoIGZpbGw9IiNmZmU0YzgiIGQ9Ik0yMSAzNHExMiA0IDI0LTYtNCAxMi0xNSAxMi02IDAtOS02WiIvPgogIDxwYXRoIGZpbGw9IiNmZmQ0OGUiIHN0cm9rZT0iIzZmMjk0NiIgc3Ryb2tlLXdpZHRoPSIxLjYiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGQ9Im01MiAxIDIuNiA2LjZMNjEgMTBsLTYuMyAyLjZMNTIgMTlsLTIuNS02LjRMNDMgMTBsNi41LTIuNFoiLz4KPC9zdmc+Cg==" width="24" height="24" alt="">罗曰密笺</div><a id="otherEntry" href="https://luoyue-board-p4x64.pages.dev/">备用入口</a><span>关门开撸，转译只在本机</span></footer>
 <script type="application/json" id="statsSnapshot">{"asOf":"2026-11-28T13:04:47+00:00","stats":{"visits":202,"visitors":148,"clicks":719,"encodes":12,"decodes":26,"likes":561},"legacy":{"visits":1748,"visitors":543,"clicks":1295}}</script><script>'use strict';
@@ -1762,7 +1761,273 @@ const SiteStats = (() => {
   document.addEventListener('luoyue:converted',e=>stamp(e.detail.op,e.detail.animate));
   stamp('idle');
 })();
-</script><script id="communityScript" defer fetchpriority="low" src="./community-249fe49011a4a245.js"></script><script>// Remember the first tool selection if the optional dictionary is still loading.
+
+/* Read historical poems and generate seven-character lines with recognizable heads. */
+const Poetry = (() => {
+  const legacy = {
+    "0": ["零露沾衣秋夜凉", "凌风独立看浮云", "铃声隐隐过桥西", "菱花镜里画眉新", "伶俜孤影立斜阳", "翎羽翩跹入碧霄"],
+    "1": ["依然故我抱初心", "一朝看尽长安花", "伊人宛在水中央", "衣袂飘飘映晚霞", "揖别故交踏远途", "漪澜微动泛轻舟"],
+    "2": ["二月春风似剪刀", "贰心不存守忠贞", "尔来几度历沧桑", "迩遐同庆乐升平", "洱海波光映月明", "珥笔趋庭颂盛时"],
+    "3": ["三更月影照窗纱", "叁星朗照夜生辉", "衫染荷香暑气消", "珊瑚映日海波红", "舢板轻摇破晓烟", "杉林深处隐幽居"],
+    "4": ["四季芳华常在眼", "思君欲渡水无梁", "丝竹悠扬绕画梁", "司晨报晓唤朝阳", "斯文千古照汗青", "驷马高车入帝京"],
+    "5": ["无言独上小西楼", "吾心安处是吾乡", "武陵溪上桃花暖", "五云捧日照乾坤", "伍员吹箫过吴市", "舞袖翩翩伴落梅"],
+    "6": ["流光容易把人抛", "柳外微风拂面生", "留得残荷听雨声", "六朝旧事随流水", "陆离光彩照琼筵", "榴花似火映庭阶"],
+    "7": ["七里香风入座清", "起舞弄清影如练", "柒彩霞光映碧空", "栖鸟归林暮色深", "溪云初起日沉阁", "绮窗春暖玉生烟"],
+    "8": ["把酒迎风共赏秋", "巴山夜雨涨秋池", "八千里路云和月", "捌方风雨会中州", "芭蕉叶上雨声催", "跋山涉水觅仙踪"],
+    "9": ["久别重逢喜意长", "酒醒微冷更深时", "九天日月开新运", "玖瑰吐艳满庭芳", "韭花春雨剪新畦", "灸暖寒炉煮茗香"],
+    "a": ["阿阁流丹映日红", "安得广厦千万间", "岸芷汀兰郁郁青", "暗香浮动月黄昏", "昂首长歌啸九天", "傲骨凌霜伴古松"],
+    "b": ["碧水青山两相映", "白云深处有人家", "半江瑟瑟半江红", "百尺竿头更进步", "伴月随风入梦来", "北雁南飞秋意浓"],
+    "c": ["长亭别后路迢迢", "春水初生映远山", "沧海月明珠有泪", "苍松翠柏立寒山", "翠竹摇风弄碧阴", "楚天千里清秋水"],
+    "d": ["登临顿觉天地阔", "东风拂面百花开", "淡妆浓抹总相宜", "丹枫万叶碧云边", "独钓寒江千万雪", "蝶舞花间意自闲"],
+    "e": ["峨眉峰顶月如钩", "鹅黄嫩柳拂春波", "恩波浩荡润苍生", "婀娜多姿映水莲", "额间微汗透罗衣", "萼绿华开春满园"],
+    "f": ["风卷残云天自高", "芳草连天碧色深", "飞流直下三千尺", "浮生若梦且欢娱", "枫林如火染秋山", "帆影远随碧水长"],
+    "g": ["高山流水觅知音", "古木参天蔽日阴", "孤帆远影碧空尽", "桂子月中落天香", "归心似箭向家山", "广寒宫阙冷秋光"],
+    "h": ["花间一壶酌清泉", "海内存知己天涯", "寒梅著花未逢春", "红豆生南国春来", "皓月当空照九州", "湖光山色两相和"],
+    "i": ["爱惜芳时莫轻负", "艾叶飘香端阳至", "霭霭停云笼远岫", "皑皑白雪覆千山", "蔼蔼吉人沐春风", "隘口千重锁翠微"],
+    "j": ["惊鸿一瞥落平川", "金风玉露一相逢", "江上青山翠微开", "锦瑟华年思往事", "静夜沉沉月色明", "剑气冲霄映斗牛"],
+    "k": ["开襟纳爽倚高阁", "空山新雨后初晴", "客路青山外行舟", "旷野无垠天地宽", "昆山玉碎凤凰叫", "看尽江南万山翠"],
+    "l": ["落霞与孤鹜齐飞", "朗月清风伴夜凉", "绿水迢迢向远方", "兰亭集序传千古", "露从今夜白秋深", "林深时见鹿幽行"],
+    "m": ["明月高悬照水幽", "暮色苍茫入翠微", "漫卷诗书喜欲狂", "梅花香自苦寒来", "梦里不知身是客", "满船清梦压星河"],
+    "n": ["南山秀色扑面来", "凝眸远眺寄深情", "暖日晴风破冻时", "鸟语花香春满园", "浓睡不消残酒意", "念天地之悠悠然"],
+    "o": ["偶向苍茫觅旧踪", "鸥鹭忘机伴水云", "瓯茗清香沁肺腑", "藕花深处泛轻舟", "讴歌盛世谱华章", "欧风美雨洗新秋"],
+    "p": ["平分秋色入澄波", "蓬山此去无多路", "片云天共远孤帆", "飘飘何所似天地", "凭栏远眺大江流", "破浪乘风会有时"],
+    "q": ["清风拂面客思归", "秋水盈盈映画楼", "青山隐隐水迢迢", "千里莺啼绿映红", "曲径通幽花木深", "晴空一鹤排云上"],
+    "r": ["日暮乡关何处是", "人面桃花相映红", "柔情似水佳期梦", "瑞雪纷飞兆丰年", "绕梁三日余音袅", "若水三千取一瓢"],
+    "s": ["松风阵阵入柴扉", "霜重枝头露未干", "山色空濛雨亦奇", "水光潋滟晴方好", "疏影横斜水清浅", "苏堤春晓柳如烟"],
+    "t": ["天高云淡望长空", "桃花潭水深千尺", "潭清疑水浅鱼游", "亭亭玉立水云间", "听雨寒更彻夜思", "踏雪寻梅雅兴浓"],
+    "u": ["悠悠白云万里行", "幽怀未减当年兴", "游目骋怀天地广", "犹记当年明月夜", "忧乐关情怀天下", "优游岁月乐清闲"],
+    "v": ["微风吹彻拂疏桐", "唯见长江天际流", "惟有门前镜湖水", "维舟古岸听寒潮", "薇露生香拂晓风", "巍峨泰岳入云端"],
+    "w": ["万里江山入画图", "望断天涯路远长", "晚来天欲雪能饮", "梧桐更兼细雨声", "问渠那得清如许", "卧看牵牛织女星"],
+    "x": ["闲看庭前花开落", "晓看红湿处花重", "星垂平野阔江流", "香雾云鬟湿清辉", "夕阳无限好黄昏", "雪月风花四时景"],
+    "y": ["烟波浩渺水连天", "云想衣裳花想容", "月落乌啼霜满天", "夜阑卧听风吹雨", "雨打梨花深闭门", "玉壶冰心映寒光"],
+    "z": ["紫陌风光无限好", "竹杖芒鞋轻胜马", "醉卧沙场君莫笑", "朝辞白帝彩云间", "舟行碧波上人在", "酌酒花间邀明月"]
+  };
+  // In each row the first two lines are landscapes, the last two are for the group.
+  const additions = {
+    "0": ["菱塘一夜添新水", "铃过松桥不见人", "零点群中灯未灭", "铃声一响你就来"],
+    "1": ["衣上松花落未匀", "一溪灯火到柴门", "一条留言等你拆", "衣袋还藏散场票"],
+    "2": ["二月轻帆贴岸行", "洱海斜阳落小舟", "二楼灯下听闲谈", "二更谁把笑声传"],
+    "3": ["杉影半窗摇细雨", "三只沙鸥逐浪飞", "三更笑醒邻家猫", "衫袖沾茶犹打字"],
+    "4": ["四面青山收晚照", "丝丝细雨织溪烟", "四海群友围炉坐", "思来想去点支歌"],
+    "5": ["五更潮起没苔矶", "舞过荷尖一只蜓", "五人凑出六乡音", "无声围观也有席"],
+    "6": ["柳烟轻拢渡头舟", "榴火隔溪红一树", "留张空椅等人来", "六点收工来报到"],
+    "7": ["溪上春泥留鹭迹", "栖鸦几处报山暝", "七嘴八舌猜灯谜", "溪声录好寄群中"],
+    "8": ["芭蕉替客听疏雨", "八面湖光入酒卮", "把麦递给新朋友", "八张笑脸挤一屏"],
+    "9": ["酒旗影落石桥西", "九曲山泉入竹篱", "久别重逢先斗嘴", "酒杯隔屏碰一回"],
+    "a": ["岸草梢头挂细冰", "暗泉绕屋响黄昏", "阿谁留了半壶茶", "安静潜水也相陪"],
+    "b": ["白蘋花下系渔舟", "半篙春水过桥阴", "半夜群中传笑声", "白天错过补回听"],
+    "c": ["翠羽穿帘疑落叶", "春雷一响过前村", "长夜留灯等下班", "春天的歌谁来点"],
+    "d": ["蝶影双双翻石径", "丹崖日暮见归云", "东街夜市来连线", "独家笑话逗人欢"],
+    "e": ["鹅睡芦花不觉潮", "萼底微红报早春", "鹅黄台灯还亮着", "额前碎发碰着麦"],
+    "f": ["帆过沙洲惊白鹭", "枫叶听霜一夜红", "风声顺着话筒来", "飞来一串哈哈声"],
+    "g": ["桂花落满旧石阶", "古渡灯摇半篙月", "高手今宵也忘词", "归来先把消息翻"],
+    "h": ["寒塘月破一鱼翻", "湖上风来动短蓑", "花名报罢都相识", "海边群友寄潮音"],
+    "i": ["艾烟轻绕过溪桥", "隘口斜晖留马迹", "爱听老友唱跑调", "艾草香时约听风"],
+    "j": ["江心落日鱼衔走", "静听岩泉敲石盆", "江南夜话正连线", "静音也能读弹幕"],
+    "k": ["空庭雨细生苔色", "客枕潮声入晓钟", "开门先见猫伸爪", "看谁先把谜底猜"],
+    "l": ["林泉洗净野人瓢", "落花铺过一溪桥", "露台风大捂好麦", "林间鸟语当片头"],
+    "m": ["梅子初黄雨满篱", "明漪倒映两峰青", "满屏笑脸接新朋", "梦里还哼点播歌"],
+    "n": ["暖沙印出雁双行", "南坡茶醒露犹寒", "南方报雨北方晴", "暖杯牛奶伴闲聊"],
+    "o": ["藕叶田田遮小艇", "鸥影穿云落晚汀", "偶尔潜水冒个泡", "藕粉一碗暖夜班"],
+    "p": ["片帆过尽江留白", "平湖夜涨没渔矶", "凭声就认老朋友", "飘来口哨作和音"],
+    "q": ["清溪过石分三股", "晴岚一抹上柴扉", "青梅泡好待君来", "曲终留座给新人"],
+    "r": ["日影移过半扇窗", "绕岸芦花白似帆", "人在末班车上听", "若有闲歌点一支"],
+    "s": ["松梢雨落半窗青", "疏竹临溪照石纹", "山里高歌有回声", "山南海北同听雨"],
+    "t": ["亭外荷风摇晚钓", "潭边苔滑印新蹄", "天亮还聊昨夜歌", "听谁把猫叫当歌"],
+    "u": ["悠悠橹过芦花港", "游鱼贴水试新晴", "犹记当年初进群", "悠着点唱别惊猫"],
+    "v": ["微雨轻轻洗石栏", "维舟古柳看潮平", "微调音量听低音", "唯独笑场最整齐"],
+    "w": ["梧叶飘过半亩塘", "晚潮归处一灯明", "晚班散了来点歌", "问声老友近来好"],
+    "x": ["雪融石罅听泉细", "星落寒潭夜正深", "闲来围坐讲趣闻", "星光陪我等君回"],
+    "y": ["雨余山腹起炊烟", "月在渔灯明灭间", "雨声陪我来串门", "夜半群中还有光"],
+    "z": ["竹外新晴闻水响", "舟头一枕听潮生", "竹椅搬来听夜话", "朝南窗外已天明"]
+  };
+
+  // Published poems remain readable through the historical head map.
+  // Only the approved readings below participate in new poems.
+  const readings = {
+    "0": ["零líng 铃líng 菱líng 凌líng 灵líng 翎líng", "零星灯火泊寒汀 铃响空山月满林 菱叶藏鱼动半池 凌波一叶载秋光 翎上朝霜落竹扉 零落梅花香石径 灵泉出岫细如丝", "零点谁家还亮灯 铃响三声茶正温 菱角刚剥分你半 凌晨还等末班车 零食留给晚来人 铃音惊醒膝头猫"],
+    "1": ["一yī 衣yī 依yī 伊yī 漪yī", "一竿斜照半篙红 衣上桃花过短桥 依山小院杏初开 一盏渔灯照浅沙 漪纹轻动见鱼来 一帘细雨隔茶烟", "衣兜还剩两颗糖 一碗清汤分两勺 依窗听你讲从前 一张旧照认同桌 衣角沾糖被猫追 一人一句凑成歌"],
+    "2": ["二èr", "二月溪边柳试青 二更渔火过横塘 二三白鹭下沙洲 二月桃枝探矮墙 二更细雨润茶畦 二三村舍枕山眠", "二楼留着靠窗桌 二手书中夹旧笺 二胡一响众人听 二更还等面出锅 二楼邻座借支笔 二人分吃半盘瓜"],
+    "3": ["三sān", "三两渔舟泊晚晴 三月新秧染水青 三声归雁过秋城 三里桃花映浅滩 三更细雪压篱门 三株老柳系春船", "三人各带一道菜 三言两语认乡音 三更还在猜歌名 三杯热茶等客齐 三张车票并成排 三双筷子抢丸子"],
+    "4": ["四sì 寺sì 驷sì", "四野稻香随晚风 寺外桃花半掩门 四面青峰围小院 寺前石磴长春苔 四时溪水绕柴扉 寺钟一响散归鸦", "四楼灯亮等人归 四人拼桌加盘菜 四方口音猜地名 四张旧票夹书中 四杯豆浆谁加糖 寺前合影少了谁"],
+    "5": ["五wǔ 午wǔ 舞wǔ 武wǔ 伍wǔ", "午后松阴移石阶 五更微雨过湖东 舞罢杨花落钓矶 午窗竹影上棋盘 五里烟村卖杏花 舞低芦雪见汀沙", "午饭留你一双筷 五张笑脸挤成排 午休偷看旧相册 五人分坐两张桌 舞到鞋松还在笑 午后开窗听你唱"],
+    "6": ["六liù", "六月荷香过短桥 六朝城外草初齐 六瓣雪花沾客袖 六月新蝉唱柳阴 六尺溪桥横竹影 六月菱塘系画船", "六点收摊来赴约 六弦拨响旧时歌 六人分坐两条凳 六月群中晒青梅 六点铃催饭出锅 六张船票约同游"],
+    "7": ["七qī 栖qī 漆qī 期qī", "七弦轻拨月初升 栖鸥占尽半湾沙 漆桥倒影卧春溪 七里荷风入客舟 栖鹤梳翎松影里 七夕银河落水中 期君同看岭头云", "七人挤在镜头前 漆盒掀开见酥糖 七点钟声催赴约 期盼同桌再举杯 七弦弹错笑成团 漆门推响老友来 七嘴八舌报菜名"],
+    "8": ["八bā 巴bā 芭bā", "八月潮生没钓台 芭蕉叶底宿秋虫 巴山夜雪照柴门 八角亭前落晚霞 芭蕉雨歇滴空阶 巴蜀春江送远帆", "八张椅子围成圈 芭蕉树下拍张照 八人合唱总跑调 巴掌摊开猜几颗 八点准时开谜局 芭蕉叶上摆春饼"],
+    "9": ["九jiǔ 久jiǔ 酒jiǔ 韭jiǔ", "九曲溪回见竹楼 酒旗低拂杏花梢 久坐松根听晚泉 韭畦新绿雨才收 九月霜红染石墙 酒醒推窗月满船", "久等终于听你唱 酒酿圆子分一碗 九张合照挑花眼 韭菜煎饼趁热分 久违乡音刚入耳 九点开场谁压轴"],
+    "a": ["安ān 岸àn 暗àn 案àn", "岸边新笋破春泥 安坐松阴听晚钟 暗香先到小桥东 案上残笺印竹青", "安坐窗边等点名 岸上三人挥草帽 案头摊着旧相簿 暗号刚说你就猜"],
+    "b": ["碧bì 壁bì 笔bǐ 闭bì", "碧潭照见白云根 壁上斜阳移半寸 笔底春山带雨青 闭户犹闻竹外泉", "笔尖轻点猜谁画 闭眼听声认故人 碧色围巾谁落下 壁上旧钟慢半分"],
+    "c": ["苍cāng 沧cāng 草cǎo 彩cǎi 村cūn 残cán", "苍苔悄上旧柴扉 草间露重湿青鞋 村外春水涨平堤 残照还留一树红", "草稿留着你签名 彩笔传来添一撇 村头小店等人齐 苍耳沾衣笑一路"],
+    "d": ["滴dī 笛dí 堤dī 低dī", "滴露松梢惊宿鹊 笛声隔岸过芦花 堤边新柳试春衣 低云擦过半山腰", "滴答钟催大家猜 笛声吹漏两三拍 堤上招手喊开船 低声报菜怕猫馋"],
+    "e": ["鹅é 峨é 额é", "鹅过浮萍水自开 峨眉雪化一溪春 鹅黄柳色染桥头 额上春风带杏香", "鹅卵石排成笑脸 额头沾面还端碗 鹅群抢过半张饼 峨眉归客分新茶"],
+    "f": ["风fēng 枫fēng 飞fēi 帆fān 芳fāng", "风过松梢雪落衣 枫林渡口晚钟低 帆随雁影过秋江 飞花一片点春波", "风把歌声送隔桌 枫叶夹书当作签 帆布包中藏点心 飞来一张旧车票"],
+    "g": ["古gǔ 谷gǔ 孤gū 归guī 歌gē", "古井生凉浸月明 谷口斜阳晒药苗 孤舟夜系白蘋洲 归雁一行穿晚霞", "古怪谜题谁先解 谷雨新茶邀你尝 歌词漏掉谁来接 归来先晒故乡菜"],
+    "h": ["河hé 荷hé 花huā 湖hú 寒hán", "河畔芦花白似霜 荷叶轻翻宿雨珠 花阴渐过石榴裙 湖心小艇载晨星", "河边支起小方桌 荷包掏出两颗糖 花名刚报众人笑 湖边合照举高些"],
+    "i": ["爱ài 艾ài 矮ǎi 蔼ǎi", "矮篱留住半庭香 艾叶初肥野径深 爱看晴波铺碎银 矮墙那畔杏花红", "爱把跑调唱成梗 艾草包中藏米香 矮凳挪来分你坐 爱听同桌说当年"],
+    "j": ["江jiāng 金jīn 锦jǐn 静jìng 街jiē", "江心月碎一舟横 金风吹过晒书台 锦鲤穿过石桥阴 静院听泉滴满缸", "街头热栗分一袋 静静听完再揭谜 金嗓开腔猫应声 江边约好看龙舟"],
+    "k": ["开kāi 凯kǎi 楷kǎi", "开门竹影落鞋尖 楷书一纸带松香 开遍溪南白杏花 凯歌声里晚霞明", "开麦先传一声喵 楷字写歪还要猜 开锅饺子抢头盘 凯旋先请大伙吃"],
+    "l": ["林lín 临lín 邻lín 莲lián", "林深雾散见樵家 临窗细数过江帆 莲叶分开一线天 邻舍炊烟过短篱", "临时加座挤一挤 邻桌笑问猜中没 林间合影树遮眉 莲蓉月饼对半分"],
+    "m": ["梅méi 眉méi 门mén 明míng 梦mèng", "梅梢几点雪初晴 门外春潮平石阶 眉间山色上轻舟 明月移来满竹床", "眉毛一挑都猜到 门铃抢在笑声前 梅子装瓶分一罐 梦里还哼那首歌"],
+    "n": ["南nán 暖nuǎn 泥ní 年nián", "南窗昨夜听春潮 暖水浮烟绕钓船 泥香随雨到阶前 年年燕子认雕梁", "南北乡音同唱歌 暖壶先递晚来人 泥点沾鞋还合照 年糕切厚留给谁"],
+    "o": ["鸥ōu 欧ōu 藕ǒu 偶ǒu", "鸥眠浅渚水无声 藕叶翻风露满船 偶见流萤贴竹来 鸥影双双出荻丛", "偶逢老友忘收摊 藕片装盘排朵花 鸥鸟抢先来合影 偶尔跑调也齐声"],
+    "p": ["披pī 匹pǐ 批pī 霹pī", "披蓑独过野塘西 匹练飞悬两石间 霹雳一声春雨至 披云山色入晴窗", "披着毯子等开播 批完作业来猜谜 匹配成双开一局 披衣下楼接故人"],
+    "q": ["秋qiū 丘qiū 球qiú 求qiú", "秋声先到古桥西 丘上孤松带夕晖 球花攒雪满庭开 秋水新添一尺深", "秋游带上两壶茶 球鞋踏响旧操场 求你留张靠窗票 秋千架下等人齐"],
+    "r": ["人rén 日rì 柔róu 如rú", "日脚穿云照稻塍 人家门外稻花香 柔枝拂水燕低飞 如钩新月挂疏桐", "人还没到菜先齐 日头晒暖旧球衣 柔声讲起儿时事 如今谁记那支歌"],
+    "s": ["松sōng 苏sū 伞sǎn 散sàn", "松针滴翠染溪烟 伞底微闻卖杏声 苏堤晓雾散平湖 散尽浮云月正圆", "松子敲开分你尝 伞下挤来三笑脸 苏打水凉碰个杯 散场还在猜歌名"],
+    "t": ["梯tī 啼tí 提tí 蹄tí", "梯田月满水如鳞 啼鸟催开半岭花 提灯渡口看潮生 蹄声踏碎柳阴凉", "梯口招手等同桌 提壶先问几人喝 啼声学罢满堂笑 提笔争题最后词"],
+    "u": ["悠yōu 幽yōu 游yóu 优yōu", "悠悠溪水绕新篱 幽兰香到石阶西 游鱼惊散柳梢星 幽径柴门带晚烟", "悠闲坐等你发牌 游船靠岸数人头 优先分你一块糕 幽默还须听老张"],
+    "v": ["微wēi 维wéi 薇wēi 唯wéi", "微澜轻送一舟星 维舟古岸等潮平 薇花带露倚疏篱 唯余松影过空庭", "微微一笑猜中谜 唯独猫儿抢镜头 维持原调唱完歌 微甜豆浆留半杯"],
+    "w": ["晚wǎn 湾wān 望wàng 梧wú", "晚云收尽渡头青 湾里渔舟避北风 望断平沙归雁小 梧桐疏雨过西窗", "晚来还有一张凳 望见人来先倒茶 梧桐树下分冰棍 湾头等你吃鱼丸"],
+    "x": ["西xī 细xì 星xīng 雪xuě", "西窗一夜长新苔 细雨过桥人未觉 星落渔灯两不分 雪过柴门见雀痕", "西瓜切开先数籽 细数当年谁迟到 星星贴纸奖给谁 雪天围坐烤年糕"],
+    "y": ["雨yǔ 云yún 渔yú 月yuè", "雨脚收时燕返梁 云边小寺隐晨钟 渔灯一盏照寒沙 月移花影过东墙", "雨停再走多聊会 云南来客带花饼 渔竿借我试一回 月饼掰开分两半"],
+    "z": ["紫zǐ 醉zuì 早zǎo 坐zuò", "紫藤花落旧秋千 醉倚松根听野泉 早潮轻拍系舟桩 坐看归鸥点暮沙", "紫苏拌面谁来尝 早到先帮摆碗筷 坐稳开猜第一题 醉翁故事你来讲"],
+  };
+  const alphabet = '0123456789abcdefghijklmnopqrstuvwxyz';
+  const limit = 96;
+  const library = { classic: {}, club: {} };
+  const byHead = new Map();
+  const pronunciation = new Map();
+  let size = 0;
+  for (const key of alphabet) {
+    for (const line of [...legacy[key], ...additions[key]]) byHead.set(line[0], key);
+  }
+  for (const key of alphabet) {
+    const [sounds, landscape, conversation] = readings[key];
+    const heads = new Set();
+    for (const entry of sounds.split(' ')) {
+      const head = entry[0];
+      if (byHead.has(head) && byHead.get(head) !== key) throw new Error('藏头字重复：' + head);
+      byHead.set(head, key);
+      pronunciation.set(head, entry.slice(1));
+      heads.add(head);
+    }
+    const keep = line => heads.has(line[0]);
+    library.classic[key] = [...new Set([...legacy[key], ...additions[key].slice(0, 2)].filter(keep).concat(landscape.split(' ')))];
+    library.club[key] = [...new Set(additions[key].slice(2).filter(keep).concat(conversation.split(' ')))];
+    size += library.classic[key].length + library.club[key].length;
+  }
+  // Older poems may still contain a whole line standing for a hyphen.
+  byHead.set('横','-');
+  pronunciation.set('横','héng');
+
+  function formatDecoded(value){
+    return /^[a-z][a-z0-9]*$/i.test(value) && /[0-9]/.test(value) ? value.toUpperCase() : value;
+  }
+
+  function recognize(input){
+    if(typeof input!=='string' || !input.trim())throw new Error('请输入字母、数字或编号。');
+    const text=input.normalize('NFKC').replace(/[‐‑‒–—−]/gu,'-').trim();
+    let value;
+    if(/^[A-Za-z0-9]+$/.test(text))value=text.toLowerCase();
+    else {
+      const tokens=text.split(/[^A-Za-z0-9-]+/u);
+      const codes=new Set(tokens.filter(item=>/^[A-Za-z][A-Za-z0-9]*(?:-[A-Za-z0-9]+)*$/.test(item) && /[0-9]/.test(item)).map(item=>item.replace(/-/g,'').toUpperCase()));
+      if(codes.size>1)throw new Error('找到了多个编号，请一次选一个写诗。');
+      if(!codes.size)throw new Error('请输入字母、数字，或像 MUKC-083 这样的编号。');
+      value=codes.values().next().value;
+    }
+    if(value.length>limit)throw new Error('每首最多藏 '+limit+' 个字符，可以分成两首。');
+    return value;
+  }
+  function explain(head) {
+    const key = byHead.get(head), sound = pronunciation.get(head);
+    return head + (sound ? '（' + sound + '）' : '（旧版）') + ' → ' + key.toUpperCase();
+  }
+
+  function generate(input, style = 'classic', previous = []) {
+    const value = recognize(input);
+    if (style !== 'classic' && style !== 'club') throw new Error('请选择一种诗风。');
+
+    const previousLines = Array.isArray(previous) ? previous :
+      String(previous).split(/[，。！？；、,.!?;\s]+/u).filter(Boolean);
+    const remaining = new Map();
+    return Array.from(value.toLowerCase(), (key, index) => {
+      let deck = remaining.get(key);
+      if (!deck || !deck.length) {
+        deck = [...library[style][key]];
+        remaining.set(key, deck);
+      }
+      // Skip the last version's line where a fresh alternative is still available.
+      const alternatives = deck.filter(line => line !== previousLines[index]);
+      const choices = alternatives.length ? alternatives : deck;
+      const selected = choices[Math.floor(Math.random() * choices.length)];
+      deck.splice(deck.indexOf(selected), 1);
+      return selected;
+    });
+  }
+
+  function decode(input) {
+    const poem = String(input ?? '').trim();
+    if (!poem) throw new Error('先粘贴群友发来的诗。');
+    // Seven-character rows also survive chat clients removing punctuation or wrapping lines.
+    const joined = poem.replace(/[\s，。！？；、,.!?;]+/gu, '');
+    if (!joined.length || joined.length % 7) throw new Error('每句应有七个字，请检查有没有漏字或多复制了备注。');
+    if (/[^\u3400-\u9fff]/u.test(joined)) throw new Error('诗句里混入了其他字符，请只粘贴诗句。');
+    let result = '';
+    for (let start = 0; start < joined.length; start += 7) {
+      const key = byHead.get(joined[start]);
+      if (!key) throw new Error('第 ' + (start / 7 + 1) + ' 句的首字没有对应的字符，请检查诗句。');
+      result += key;
+    }
+    return result.includes('-') ? result.toUpperCase() : formatDecoded(result);
+  }
+
+  return Object.freeze({ size, limit, generate, decode, explain });
+})();
+
+function toStudio(text) {
+  document.querySelector('dialog[open]')?.close();
+  $('raw').value=text;convert('encode',false);
+  $('studio').scrollIntoView({block:'start'});$('copyResult').focus({preventScroll:true});
+}
+let poemLines=[], poemMode='write';
+function displayPoem(reroll=false){
+  const text=$('letters').value, hint=$('poemHint'),paper=$('poemPaper');
+  paper.replaceChildren();$('poemActions').hidden=true;
+  if(!text){poemLines=[];hint.textContent='';paper.textContent='藏好字符，等群友来拆这封骚情书。';return;}
+  try{
+    poemLines=Poetry.generate(text,$('style').value,reroll?poemLines:[]);
+    for(const [i,line] of poemLines.entries()){
+      const p=document.createElement('p'),b=document.createElement('b');
+      b.textContent=line[0];b.title=Poetry.explain(line[0]);p.append(b,document.createTextNode(line.slice(1)+(i===poemLines.length-1?'。':'，')));paper.append(p);
+    }
+    const result=Poetry.decode(poemLines.join(''));
+    hint.dataset.error='false';
+    hint.textContent=/^[A-Z][A-Z0-9]*[0-9][A-Z0-9]*$/.test(result)?'已识别编号 '+result+' · 共 '+poemLines.length+' 句':'共 '+poemLines.length+' 句 · '+Poetry.size+' 句词库 · 单个英文字母按小写读回。';
+    $('poemActions').hidden=false;
+  }catch(err){poemLines=[];hint.dataset.error='true';hint.textContent=err.message;}
+}
+function poemText(){return poemLines.join('，')+'。';}
+function readPoem() {
+  const input=$('poemIn').value.trim();
+  $('poemOut').value='';$('readHint').textContent='';$('copyLetters').hidden=true;
+  if(!input)return;
+  try{
+    $('poemOut').value=Poetry.decode(input);
+    const chars=input.replace(/[\s，。！？；、,.!?;]+/gu,'');
+    const heads=new Set();
+    for(let i=0;i<chars.length;i+=7)heads.add(chars[i]);
+    $('readHint').dataset.error='false';
+    $('readHint').textContent=Array.from(heads,Poetry.explain).join(' · ');
+    $('copyLetters').hidden=false;
+  }
+  catch(err){$('readHint').textContent=err.message;$('readHint').dataset.error='true';}
+}
+all('[data-poem]').forEach(b=>b.onclick=()=>{
+  poemMode=b.dataset.poem;$('poemRead').hidden=poemMode!=='read';$('poemWrite').hidden=poemMode!=='write';
+  all('[data-poem]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+  (poemMode==='read'?$('poemIn'):$('letters')).focus();
+});
+$('letters').oninput=()=>displayPoem();$('style').onchange=()=>displayPoem();$('reroll').onclick=()=>displayPoem(true);
+$('poemExample').onclick=()=>{$('letters').value='KTB-124';displayPoem(true);};
+$('poemToMain').onclick=()=>{if(poemLines.length)toStudio(poemText());};$('poemIn').oninput=readPoem;
+$('copyPoem').onclick=async()=>{
+  const text=poemText(),ok=await copyValue(text);
+  if(!ok){const range=document.createRange();range.selectNodeContents($('poemPaper'));const selection=getSelection();selection.removeAllRanges();selection.addRange(range);}
+  $('poemHint').textContent=ok?'诗句已复制。':'已选中诗句，请长按或按快捷键复制。';
+};
+$('copyLetters').onclick=async()=>{$('readHint').textContent=await copyValue($('poemOut').value,$('poemOut'))?'字符已复制。':'请长按已选中的字符复制。';};
+</script><script id="communityScript" defer fetchpriority="low" src="./community-54e0a1ccbc2a4811.js"></script><script>// Remember the first tool selection if the optional dictionary is still loading.
 (() => {
   let pending=null, failed=false;
   const script=document.querySelector('#communityScript');
@@ -1777,7 +2042,7 @@ const SiteStats = (() => {
     },{once:true});
   }
   function waitForTool(event){
-    const trigger=event.target.closest?.('#poemEntry,#rollEntry');
+    const trigger=event.target.closest?.('#rollEntry');
     if(!trigger){
       if(event.target.closest?.('#pause') && !matchMedia('(prefers-reduced-motion: reduce)').matches){
         const paused=pref.get('paused','0')!=='1';
