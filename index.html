@@ -530,8 +530,8 @@ try { document.documentElement.dataset.sky=localStorage.getItem('luoyue.radio.pa
 <div class="row"><a id="openMagnet" class="button primary"><i data-icon="external"></i>用下载工具打开</a><button class="button" id="copyLink"><i data-icon="copy"></i>复制磁力</button><button class="plain" id="forQuark">用夸克</button></div><p id="openHelp" class="note" role="status">点「用下载工具打开」，由设备选择已安装的软件。</p><label class="launch-pref"><input type="checkbox" id="directOpen"> 在输入框按 Ctrl / ⌘ + Enter 还原单条磁力时，直接打开下载工具</label><div class="row" id="quarkActions" hidden><a href="quark://" class="button" id="quarkApp">打开夸克 App</a><a href="https://pan.quark.cn/" target="_blank" rel="noopener noreferrer" class="plain">打开夸克网盘网页版</a></div></div>
 </div></section>
 <section class="panel air" id="poetry" aria-labelledby="poemTitle"><div class="panel-head"><div class="title-pair"><span class="tile lilac"><i data-icon="feather"></i></span><h2 id="poemTitle">藏头诗</h2></div></div><div class="pad"><div class="segments duo" role="group" aria-label="藏头诗功能"><button data-poem="write" aria-pressed="true">生成诗句</button><button data-poem="read" aria-pressed="false">读回字符</button></div>
-<p class="note">每句读第一个字。数字听同音，如「七、栖」都是 qī；字母看拼音开头，如「松」sōng 藏 S。I、U、V 分别借「爱、悠、微」的近音。编号自动去掉横杠，例如 KTB-124 会写成 KTB124。</p><div id="poemWrite"><div class="labelrow"><label for="letters">偷偷夹带的字符</label><span class="micro">字母、数字或带横杠的编号</span></div><input id="letters" class="full" placeholder="例如 KTB-124 或 luo88" autocomplete="off" spellcheck="false"><div class="row poemstyle"><label for="style">诗句风格</label><select id="style"><option value="classic">山水诗笺</option><option value="club">董事会夜话</option></select><button class="button" id="poemExample">试骚一首</button></div>
-<div class="poem-paper" id="poemPaper"><p>藏好字符，等群友来拆这封骚情书。</p></div><p id="poemHint" class="note" role="status"></p><div class="row" id="poemActions" hidden><button class="button" id="reroll"><i data-icon="shuffle"></i>再骚一首</button><button class="button" id="copyPoem"><i data-icon="copy"></i>复制诗句</button><button class="button primary" id="poemToMain">给它戴套转罗曰</button></div></div>
+<div id="poemWrite"><div class="labelrow"><label for="letters">偷偷夹带的字符</label><span class="micro">字母、数字或带横杠的编号</span></div><input id="letters" class="full" placeholder="例如 KTB-124 或 luo88" autocomplete="off" spellcheck="false"><div class="row poemstyle"><label for="style">诗句风格</label><select id="style"><option value="classic">山水诗笺</option><option value="club">董事会夜话</option></select><button class="button" id="poemExample">试骚一首</button></div>
+<div class="poem-paper" id="poemPaper"><p>藏好字符，等群友来拆这封骚情书。</p></div><p id="poemHint" class="note" role="status"></p><div class="row" id="poemActions" hidden><button class="button" id="reroll"><i data-icon="shuffle"></i>再骚一首</button><button class="button primary" id="copyPoem"><i data-icon="copy"></i>复制诗句</button></div></div>
 <div id="poemRead" hidden><div class="labelrow"><label for="poemIn">收到的情诗</label></div><textarea id="poemIn" rows="3" placeholder="贴上群友递来的整首情诗…"></textarea><div class="labelrow"><label for="poemOut">藏在诗里的字符</label></div><input id="poemOut" class="full" readonly><p id="readHint" class="note" role="status"></p><button class="button" id="copyLetters" hidden>复制字符</button></div></div></section>
 <section class="counts panel" aria-labelledby="statTitle"><div class="counts-head"><h2 id="statTitle">撸管功德簿</h2><span class="micro" id="statScope" aria-live="polite">发布时记录 · 正在同步</span></div><button type="button" class="plain" id="recoverCounts" hidden>到备用入口补传</button><p id="recoverStatus" class="micro" role="status" hidden></p><dl class="stat-grid">
 <div><dt>鸡巴报到次数<small>打开或刷新</small></dt><dd data-stat="visits">1,950</dd></div><div><dt>到场老嫖客<small>按浏览器去重</small></dt><dd data-stat="visitors">691</dd></div><div><dt>撸管总手数<small>功能点击</small></dt><dd data-stat="clicks">2,014</dd></div><div><dt>内射出货次数<small>成功生成罗曰</small></dt><dd data-stat="encodes">12</dd></div><div><dt>扒光露屌次数<small>成功还原原文</small></dt><dd data-stat="decodes">26</dd></div></dl><p class="stat-foot">本页射了 <strong id="tabConversions">0</strong> 回（加解密）</p><details class="stat-history"><summary>这笔骚账怎么算？</summary><p id="legacyStat"></p><p>每次打开或刷新都算一次访问。同一浏览器编号只算一位访客，换设备、换浏览器或清除站点数据可能另计。</p><p>点按钮、链接、展开项、复选框或改选菜单，算一次功能操作。粘贴或输入后自动转译，每成功一次就记一次生成或还原。点复制按钮只计功能点击。</p></details></section>
@@ -2018,15 +2018,46 @@ all('[data-poem]').forEach(b=>b.onclick=()=>{
   all('[data-poem]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
   (poemMode==='read'?$('poemIn'):$('letters')).focus();
 });
-$('letters').oninput=()=>displayPoem();$('style').onchange=()=>displayPoem();$('reroll').onclick=()=>displayPoem(true);
+function bindPoemInput(field, render, copy){
+  let pastePending=false;
+  field.addEventListener('paste',()=>{
+    pastePending=true;
+    // Most browsers identify paste on the input event. Older mobile browsers only fire paste.
+    setTimeout(()=>{pastePending=false;},0);
+  });
+  field.addEventListener('input',event=>{
+    const pasted=pastePending || event.inputType==='insertFromPaste';
+    pastePending=false;
+    render();
+    if(pasted && $('autoCopy').checked)void copy(true);
+  });
+}
+async function copyGeneratedPoem(automatic=false){
+  if(!poemLines.length)return;
+  const lines=poemLines,ok=await copyValue(poemText());
+  if(lines!==poemLines || poemMode!=='write')return;
+  if(ok){$('poemHint').textContent='诗句已复制。';return;}
+  if(automatic){$('poemHint').textContent='请点「复制诗句」复制结果。';return;}
+  const range=document.createRange();
+  range.selectNodeContents($('poemPaper'));
+  const selection=getSelection();
+  selection.removeAllRanges();selection.addRange(range);
+  $('poemHint').textContent='已选中诗句，请长按或按快捷键复制。';
+}
+async function copyDecodedLetters(automatic=false){
+  const out=$('poemOut'),value=out.value;
+  if(!value)return;
+  const ok=await copyValue(value,automatic?undefined:out);
+  if(out.value!==value || poemMode!=='read')return;
+  $('readHint').textContent=ok?'字符已复制。':automatic?'请点「复制字符」复制结果。':'请长按已选中的字符复制。';
+}
+bindPoemInput($('letters'),displayPoem,copyGeneratedPoem);
+bindPoemInput($('poemIn'),readPoem,copyDecodedLetters);
+$('style').onchange=()=>displayPoem();
+$('reroll').onclick=()=>displayPoem(true);
 $('poemExample').onclick=()=>{$('letters').value='KTB-124';displayPoem(true);};
-$('poemToMain').onclick=()=>{if(poemLines.length)toStudio(poemText());};$('poemIn').oninput=readPoem;
-$('copyPoem').onclick=async()=>{
-  const text=poemText(),ok=await copyValue(text);
-  if(!ok){const range=document.createRange();range.selectNodeContents($('poemPaper'));const selection=getSelection();selection.removeAllRanges();selection.addRange(range);}
-  $('poemHint').textContent=ok?'诗句已复制。':'已选中诗句，请长按或按快捷键复制。';
-};
-$('copyLetters').onclick=async()=>{$('readHint').textContent=await copyValue($('poemOut').value,$('poemOut'))?'字符已复制。':'请长按已选中的字符复制。';};
+$('copyPoem').onclick=()=>copyGeneratedPoem();
+$('copyLetters').onclick=()=>copyDecodedLetters();
 </script><script id="communityScript" defer fetchpriority="low" src="./community-54e0a1ccbc2a4811.js"></script><script>// Remember the first tool selection if the optional dictionary is still loading.
 (() => {
   let pending=null, failed=false;
