@@ -529,7 +529,7 @@ try { document.documentElement.dataset.sky=localStorage.getItem('luoyue.radio.pa
 </div><div id="linkPanel" class="link-panel" hidden><label for="linkSelect" id="pickLabel" hidden>选择链接 <span class="micro" id="linkCount"></span></label><select id="linkSelect" hidden></select>
 <div class="row"><a id="openMagnet" class="button primary"><i data-icon="external"></i>用下载工具打开</a><button class="button" id="copyLink"><i data-icon="copy"></i>复制磁力</button><button class="plain" id="forQuark">用夸克</button></div><p id="openHelp" class="note" role="status">点「用下载工具打开」，由设备选择已安装的软件。</p><label class="launch-pref"><input type="checkbox" id="directOpen"> 在输入框按 Ctrl / ⌘ + Enter 还原单条磁力时，直接打开下载工具</label><div class="row" id="quarkActions" hidden><a href="quark://" class="button" id="quarkApp">打开夸克 App</a><a href="https://pan.quark.cn/" target="_blank" rel="noopener noreferrer" class="plain">打开夸克网盘网页版</a></div></div>
 </div></section>
-<section class="panel air" id="poetry" aria-labelledby="poemTitle"><div class="panel-head"><div class="title-pair"><span class="tile lilac"><i data-icon="feather"></i></span><h2 id="poemTitle">藏头诗</h2></div></div><div class="pad"><div class="segments duo" role="group" aria-label="藏头诗功能"><button data-poem="write" aria-pressed="true">生成诗句</button><button data-poem="read" aria-pressed="false">读回字符</button></div>
+<section class="panel air" id="poetry" aria-labelledby="poemTitle"><div class="panel-head"><div class="title-pair"><span class="tile lilac"><i data-icon="feather"></i></span><h2 id="poemTitle">藏头诗</h2></div><label class="micro"><input type="checkbox" id="poemAutoCopy" checked> 自动复制结果</label></div><div class="pad"><div class="segments duo" role="group" aria-label="藏头诗功能"><button data-poem="write" aria-pressed="true">生成诗句</button><button data-poem="read" aria-pressed="false">读回字符</button></div>
 <div id="poemWrite"><div class="labelrow"><label for="letters">偷偷夹带的字符</label><span class="micro">字母、数字或带横杠的编号</span></div><input id="letters" class="full" placeholder="例如 KTB-124 或 luo88" autocomplete="off" spellcheck="false"><div class="row poemstyle"><label for="style">诗句风格</label><select id="style"><option value="classic">山水诗笺</option><option value="club">董事会夜话</option></select><button class="button" id="poemExample">试骚一首</button></div>
 <div class="poem-paper" id="poemPaper"><p>藏好字符，等群友来拆这封骚情书。</p></div><p id="poemHint" class="note" role="status"></p><div class="row" id="poemActions" hidden><button class="button" id="reroll"><i data-icon="shuffle"></i>再骚一首</button><button class="button primary" id="copyPoem"><i data-icon="copy"></i>复制诗句</button></div></div>
 <div id="poemRead" hidden><div class="labelrow"><label for="poemIn">收到的情诗</label></div><textarea id="poemIn" rows="3" placeholder="贴上群友递来的整首情诗…"></textarea><div class="labelrow"><label for="poemOut">藏在诗里的字符</label></div><input id="poemOut" class="full" readonly><p id="readHint" class="note" role="status"></p><button class="button" id="copyLetters" hidden>复制字符</button></div></div></section>
@@ -1995,6 +1995,7 @@ function displayPoem(reroll=false){
     hint.dataset.error='false';
     hint.textContent=/^[A-Z][A-Z0-9]*[0-9][A-Z0-9]*$/.test(result)?'已识别编号 '+result+' · 共 '+poemLines.length+' 句':'共 '+poemLines.length+' 句 · '+Poetry.size+' 句词库 · 单个英文字母按小写读回。';
     $('poemActions').hidden=false;
+    if($('poemAutoCopy').checked)void copyGeneratedPoem(true);
   }catch(err){poemLines=[];hint.dataset.error='true';hint.textContent=err.message;}
 }
 function poemText(){return poemLines.join('，')+'。';}
@@ -2018,23 +2019,49 @@ all('[data-poem]').forEach(b=>b.onclick=()=>{
   all('[data-poem]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
   (poemMode==='read'?$('poemIn'):$('letters')).focus();
 });
-function bindPoemInput(field, render, copy){
-  let pastePending=false;
-  field.addEventListener('paste',()=>{
-    pastePending=true;
-    // Most browsers identify paste on the input event. Older mobile browsers only fire paste.
-    setTimeout(()=>{pastePending=false;},0);
+const poemAutoCopy=$('poemAutoCopy');
+poemAutoCopy.checked=pref.get('poemAutoCopy','1')==='1';
+poemAutoCopy.onchange=()=>pref.set('poemAutoCopy',poemAutoCopy.checked?'1':'0');
+function bindPoemInput(field, render){
+  field.addEventListener('paste',event=>{
+    const pasted=event.clipboardData?.getData('text/plain');
+    if(!pasted || !event.cancelable)return;
+    // Render and copy within the paste gesture, including a paste over selected text.
+    event.preventDefault();
+    field.setRangeText(pasted,field.selectionStart,field.selectionEnd,'end');
+    render(true);
+  });
+  let composing=false;
+  field.addEventListener('compositionstart',()=>{composing=true;});
+  field.addEventListener('compositionend',()=>{
+    composing=false;
+    render(false);
   });
   field.addEventListener('input',event=>{
-    const pasted=pastePending || event.inputType==='insertFromPaste';
-    pastePending=false;
-    render();
-    if(pasted && $('autoCopy').checked)void copy(true);
+    if(!composing && !event.isComposing)render(event.inputType==='insertFromPaste');
   });
+}
+function copyPoemValue(value,source){
+  // A synchronous clipboard event also works where async clipboard permissions are limited.
+  let supplied=false;
+  const write=event=>{
+    if(!event.clipboardData)return;
+    event.clipboardData.setData('text/plain',value);
+    event.preventDefault();
+    supplied=true;
+  };
+  document.addEventListener('copy',write);
+  try{
+    if(document.execCommand('copy') && supplied){
+      lastSiteCopy=value;
+      return true;
+    }
+  }catch{}finally{document.removeEventListener('copy',write);}
+  return copyValue(value,source);
 }
 async function copyGeneratedPoem(automatic=false){
   if(!poemLines.length)return;
-  const lines=poemLines,ok=await copyValue(poemText());
+  const lines=poemLines,ok=await copyPoemValue(poemText());
   if(lines!==poemLines || poemMode!=='write')return;
   if(ok){$('poemHint').textContent='诗句已复制。';return;}
   if(automatic){$('poemHint').textContent='请点「复制诗句」复制结果。';return;}
@@ -2047,12 +2074,15 @@ async function copyGeneratedPoem(automatic=false){
 async function copyDecodedLetters(automatic=false){
   const out=$('poemOut'),value=out.value;
   if(!value)return;
-  const ok=await copyValue(value,automatic?undefined:out);
+  const ok=await copyPoemValue(value,automatic?undefined:out);
   if(out.value!==value || poemMode!=='read')return;
   $('readHint').textContent=ok?'字符已复制。':automatic?'请点「复制字符」复制结果。':'请长按已选中的字符复制。';
 }
-bindPoemInput($('letters'),displayPoem,copyGeneratedPoem);
-bindPoemInput($('poemIn'),readPoem,copyDecodedLetters);
+bindPoemInput($('letters'),()=>displayPoem());
+bindPoemInput($('poemIn'),pasted=>{
+  readPoem();
+  if(pasted && poemAutoCopy.checked)void copyDecodedLetters(true);
+});
 $('style').onchange=()=>displayPoem();
 $('reroll').onclick=()=>displayPoem(true);
 $('poemExample').onclick=()=>{$('letters').value='KTB-124';displayPoem(true);};
