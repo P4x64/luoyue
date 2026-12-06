@@ -12,6 +12,24 @@
 
 .link-panel .launch-pref{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:.82rem;font-weight:500;margin-top:9px}.launch-pref input{width:16px;height:16px;accent-color:#317562;flex-shrink:0}
 
+.copy-notice {
+  position: fixed;
+  z-index: 2147483647;
+  top: calc(env(safe-area-inset-top, 0px) + 12px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: .55rem 1rem;
+  border: 2px solid #432b38;
+  border-radius: .75rem;
+  background: #fff1c8;
+  color: #432b38;
+  box-shadow: 3px 3px 0 #432b38;
+  font-weight: 750;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.copy-notice[hidden] { display: none; }
+
 .mast nav button{font-size:.875rem;font-weight:600;background:none;color:var(--muted);padding:4px 0;cursor:pointer}
 .mast nav button:hover{color:var(--accent)}
 .tool-dialog{position:fixed;inset:0;width:min(650px,calc(100% - 30px));max-height:calc(100dvh - 32px);padding:0;margin:auto;color:var(--ink);box-shadow:0 18px 65px #152a3a38;overscroll-behavior:contain}
@@ -539,6 +557,7 @@ try { document.documentElement.dataset.sky=localStorage.getItem('luoyue.radio.pa
 
 <dialog class="panel lower tool-dialog" id="club" aria-labelledby="clubTitle"><div class="panel-head"><div class="title-pair"><span class="tile sand"><i data-icon="dice"></i></span><h2 id="clubTitle">床头翻牌</h2></div><button class="plain close-extra" data-target="club">关闭</button></div><div class="pad"><p class="clubline" id="rollText" role="status">今晚翻谁的牌来讲黄段子？</p><div class="row"><button class="button primary" id="roll"><i data-icon="dice"></i>翻一张牌</button><button class="button" id="rollToMain" hidden>给它戴套转罗曰</button><button class="button" id="party">喊人开黄腔</button></div></div></dialog>
 </main><footer class="wrap"><div class="footbrand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiAgPHBhdGggZmlsbD0iIzZmMjk0NiIgZD0iTTE3IDVoMzBjOCAwIDEzIDUgMTMgMTN2MjBjMCA4LTUgMTMtMTMgMTNIMzBMMTMgNjFsMi0xMUM4IDQ5IDQgNDUgNCAzOFYxOEM0IDEwIDkgNSAxNyA1WiIvPgogIDxwYXRoIGZpbGw9IiNiZDQ2NjQiIGQ9Ik0xNyA1aDMwYzggMCAxMyA1IDEzIDEzdjE1YzAgOC01IDEzLTEzIDEzSDI4TDE2IDUzbDEtOEM5IDQ1IDQgNDEgNCAzM1YxOEM0IDEwIDkgNSAxNyA1WiIvPgogIDxwYXRoIGZpbGw9IiNmZmYxZDciIGQ9Ik0xNCAyNnE0LTExIDE1LTZsLTIgNXEtNi0zLTkgNFptMjAtN3E1LTYgMTMtMmwtMiA1cS01LTItOCAyWiIvPgogIDxwYXRoIGZpbGw9IiNmZmU0YzgiIGQ9Ik0yMSAzNHExMiA0IDI0LTYtNCAxMi0xNSAxMi02IDAtOS02WiIvPgogIDxwYXRoIGZpbGw9IiNmZmQ0OGUiIHN0cm9rZT0iIzZmMjk0NiIgc3Ryb2tlLXdpZHRoPSIxLjYiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGQ9Im01MiAxIDIuNiA2LjZMNjEgMTBsLTYuMyAyLjZMNTIgMTlsLTIuNS02LjRMNDMgMTBsNi41LTIuNFoiLz4KPC9zdmc+Cg==" width="24" height="24" alt="">罗曰密笺</div><a id="otherEntry" href="https://luoyue-board-p4x64.pages.dev/">备用入口</a><span>关门开撸，转译只在本机</span></footer>
+<div id="copyNotice" class="copy-notice" aria-hidden="true" hidden></div>
 <script type="application/json" id="statsSnapshot">{"asOf":"2026-11-28T13:04:47+00:00","stats":{"visits":202,"visitors":148,"clicks":719,"encodes":12,"decodes":26,"likes":561},"legacy":{"visits":1748,"visitors":543,"clicks":1295}}</script><script>'use strict';
 const NightEffects = (() => {
   const glass = document.getElementById('screenEffect');
@@ -899,6 +918,15 @@ function magnetLinks(text) {
   return [...result];
 }
 let lastSiteCopy='';
+let copyNoticeTimer;
+function showCopyNotice(ok,label,automatic) {
+  const notice=$('copyNotice');
+  clearTimeout(copyNoticeTimer);
+  notice.hidden=!ok;
+  if(!ok)return;
+  notice.textContent='✓ '+label+(automatic?'已自动复制':'已复制');
+  copyNoticeTimer=setTimeout(()=>{notice.hidden=true;},2300);
+}
 async function copyValue(text,source) {
   try { if(navigator.clipboard?.writeText) { await navigator.clipboard.writeText(text);lastSiteCopy=text;return true; } } catch{}
   const direct=source && source.value===text && !source.hidden;
@@ -948,7 +976,9 @@ async function copyResult(auto=false) {
   const rev=revision, value=$('out').value, label=resultType==='encode'?'罗曰':links.length===1&&links[0]===value?'磁力链接':'原文';
   if(!value)return;
   const ok=await copyValue(value,$('out'));
-  if(rev===revision)feedback(ok?(label+'已复制'+(resultType==='encode'?'，发群里开车吧。':'。')):(auto?'已完成转换。请点复制或长按结果。':'请长按已选中的结果，选择复制。'),!ok);
+  if(rev!==revision)return;
+  showCopyNotice(ok,label,auto);
+  feedback(ok?(label+'已复制'+(resultType==='encode'?'，发群里开车吧。':'。')):(auto?'已完成转换。请点复制或长按结果。':'请长按已选中的结果，选择复制。'),!ok);
 }
 function cancelEdit() {
   clearTimeout(editTimer);editTimer=0;pastePending=false;
@@ -2064,6 +2094,7 @@ async function copyGeneratedPoem(automatic=false){
   if(!poemLines.length)return;
   const lines=poemLines,ok=await copyPoemValue(poemText());
   if(lines!==poemLines || poemMode!=='write')return;
+  showCopyNotice(ok,'诗句',automatic);
   if(ok){$('poemHint').textContent='诗句已复制。';return;}
   if(automatic){$('poemHint').textContent='请点「复制诗句」复制结果。';return;}
   const range=document.createRange();
